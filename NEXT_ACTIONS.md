@@ -9,4 +9,4 @@
 1. Test in Firefox and Safari, on a real iPhone and iPad, and with VoiceOver.
 2. Read the January literature candidates on the `automation/literature` branch.
 3. Write the January protocol (bias and variance) before running anything.
-4. Remove the `css-what` advisory when Astro ships a fix.
+4. Remove the version overrides in `package.json` when SVGO updates its own dependencies.

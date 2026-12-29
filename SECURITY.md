@@ -11,6 +11,6 @@
 - Simulations have limits on size and time, run in a worker and can be cancelled.
 - Workflows use read-only permission unless a job needs more, and every action is pinned to a full commit hash.
 
-## Known
+## Dependencies
 
-`npm audit` reports moderate advisories in `css-what`, reached through `svgo` and `astro`. The package is used only while building our own files and is not sent to visitors. There is no non-breaking fix yet. The weekly job fails on anything rated high.
+`npm audit` found no known problems on 2026-12-29. Astro's build tool SVGO asks for older versions of `css-what`, `css-select` and `domutils` that have published advisories, two of them rated high. `package.json` overrides them with patched versions, and the built site is identical file for file. Remove the overrides when SVGO updates. The weekly job fails on anything rated high.
