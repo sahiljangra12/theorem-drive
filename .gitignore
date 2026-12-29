@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.env*
+*.olean
