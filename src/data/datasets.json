@@ -1,0 +1,1651 @@
+[
+ {
+  "id": "energy-emissions",
+  "title": "Energy use, GDP and CO₂ by country, 2000–2022",
+  "publisher": "Our World in Data",
+  "source": "OWID CO₂ and Greenhouse Gas Emissions data; energy from Energy Institute and U.S. EIA, CO₂ from the Global Carbon Project, GDP from the Maddison Project",
+  "url": "https://github.com/owid/co2-data",
+  "license": "CC BY 4.0 (Our World in Data). Rights in the underlying series stay with their original providers.",
+  "geography": "164 countries and territories",
+  "time": "2000–2022, yearly",
+  "design": "Not a sample: every country-year in the source with both energy and GDP values. Countries without GDP estimates are absent, which is itself a form of selection.",
+  "n": 3760,
+  "kind": "public",
+  "domains": [
+   "Energy",
+   "Climate",
+   "Economics"
+  ],
+  "bytes": 260926,
+  "sha256": "6e568cc1fcc5a2f66eedd8945afd509dcabc2c6cb3f2d1e9b409905cdf7b6cf6",
+  "sourceSha256": "300fb68fe6b0d514ed7f5cf773df77d7e24a495438d84b76e2f39eba1584a0f7",
+  "variables": [
+   {
+    "name": "country",
+    "meaning": "Country name",
+    "missing": 0,
+    "type": "text"
+   },
+   {
+    "name": "iso_code",
+    "meaning": "ISO 3166-1 alpha-3 code",
+    "missing": 0,
+    "type": "text"
+   },
+   {
+    "name": "year",
+    "meaning": "Calendar year",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "population",
+    "meaning": "Population",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "gdp",
+    "meaning": "GDP, international dollars at 2011 prices",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "primary_energy_consumption",
+    "meaning": "Primary energy, terawatt-hours",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "energy_per_capita",
+    "meaning": "Primary energy per person, kilowatt-hours",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "co2",
+    "meaning": "Fossil and industry CO₂, million tonnes, production-based",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "co2_per_capita",
+    "meaning": "CO₂ per person, tonnes",
+    "missing": 0,
+    "type": "number"
+   }
+  ],
+  "preview": [
+   {
+    "country": "Afghanistan",
+    "iso_code": "AFG",
+    "year": 2000,
+    "population": 20130300.0,
+    "gdp": 11283800000.0,
+    "primary_energy_consumption": 5.288,
+    "energy_per_capita": 262.68,
+    "co2": 1.065,
+    "co2_per_capita": 0.053
+   },
+   {
+    "country": "Afghanistan",
+    "iso_code": "AFG",
+    "year": 2001,
+    "population": 20284300.0,
+    "gdp": 11021300000.0,
+    "primary_energy_consumption": 3.649,
+    "energy_per_capita": 179.892,
+    "co2": 1.084,
+    "co2_per_capita": 0.053
+   },
+   {
+    "country": "Afghanistan",
+    "iso_code": "AFG",
+    "year": 2002,
+    "population": 21378100.0,
+    "gdp": 18804900000.0,
+    "primary_energy_consumption": 3.328,
+    "energy_per_capita": 155.695,
+    "co2": 1.367,
+    "co2_per_capita": 0.064
+   },
+   {
+    "country": "Afghanistan",
+    "iso_code": "AFG",
+    "year": 2003,
+    "population": 22733100.0,
+    "gdp": 21074300000.0,
+    "primary_energy_consumption": 3.968,
+    "energy_per_capita": 174.558,
+    "co2": 1.585,
+    "co2_per_capita": 0.07
+   },
+   {
+    "country": "Afghanistan",
+    "iso_code": "AFG",
+    "year": 2004,
+    "population": 23560700.0,
+    "gdp": 22332600000.0,
+    "primary_energy_consumption": 3.717,
+    "energy_per_capita": 157.758,
+    "co2": 1.259,
+    "co2_per_capita": 0.053
+   },
+   {
+    "country": "Afghanistan",
+    "iso_code": "AFG",
+    "year": 2005,
+    "population": 24404600.0,
+    "gdp": 25397700000.0,
+    "primary_energy_consumption": 5.014,
+    "energy_per_capita": 205.468,
+    "co2": 1.93,
+    "co2_per_capita": 0.079
+   }
+  ],
+  "limitations": [
+   "CO₂ is counted where fuel is burned, not where goods are consumed.",
+   "GDP is a reconstructed historical series, not the latest official accounts.",
+   "Country-years are repeated measures, so they are not independent observations."
+  ],
+  "questions": [
+   {
+    "level": "Descriptive",
+    "q": "How has energy use per person changed since 2000 in each income group you define?"
+   },
+   {
+    "level": "Comparative",
+    "q": "Do countries with similar GDP per person emit similar amounts of CO₂ per person?"
+   },
+   {
+    "level": "Predictive",
+    "q": "How well does last year's energy use predict this year's, compared with a simple no-change forecast?"
+   },
+   {
+    "level": "Explanatory",
+    "q": "Within a country, how do changes in GDP and in energy use move together once year effects are removed?"
+   }
+  ],
+  "methods": [
+   "Two-way fixed effects with country-clustered standard errors",
+   "Log-log regression",
+   "Forecast evaluation on later years"
+  ],
+  "avoid": [
+   "Reading the cross-country slope as what would happen if one country grew.",
+   "Turning the association into energy policy advice."
+  ]
+ },
+ {
+  "id": "gdp-population",
+  "title": "GDP and population by country, 1990–2024",
+  "publisher": "World Bank",
+  "source": "World Development Indicators NY.GDP.MKTP.CD and SP.POP.TOTL, packaged by DataHub",
+  "url": "https://github.com/datasets/gdp",
+  "license": "CC BY 4.0. Attribution: World Bank, World Development Indicators.",
+  "geography": "206 economies",
+  "time": "1990–2024, yearly",
+  "design": "Administrative and statistical-office reports compiled by the World Bank. Regional and income aggregates were removed.",
+  "n": 7210,
+  "kind": "public",
+  "domains": [
+   "Economics",
+   "Population"
+  ],
+  "bytes": 283074,
+  "sha256": "d43c0ae9b025c64e3bfe67f74a2bbe736ea6966baa0941c5fe0b1548fafe1096",
+  "sourceSha256": "44a6bea0b15491552abbe08b502f007622e6be9e22fbb9122614cdee31a7074b",
+  "variables": [
+   {
+    "name": "country",
+    "meaning": "Economy name",
+    "missing": 0,
+    "type": "text"
+   },
+   {
+    "name": "code",
+    "meaning": "ISO 3166-1 alpha-3 code",
+    "missing": 0,
+    "type": "text"
+   },
+   {
+    "name": "year",
+    "meaning": "Calendar year",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "population",
+    "meaning": "Total population, midyear",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "gdp_usd",
+    "meaning": "GDP in current US dollars",
+    "missing": 213,
+    "type": "number"
+   }
+  ],
+  "preview": [
+   {
+    "country": "Aruba",
+    "code": "ABW",
+    "year": 1990,
+    "population": 62753,
+    "gdp_usd": 764804000.0
+   },
+   {
+    "country": "Aruba",
+    "code": "ABW",
+    "year": 1991,
+    "population": 65896,
+    "gdp_usd": 872067000.0
+   },
+   {
+    "country": "Aruba",
+    "code": "ABW",
+    "year": 1992,
+    "population": 69005,
+    "gdp_usd": 958659000.0
+   },
+   {
+    "country": "Aruba",
+    "code": "ABW",
+    "year": 1993,
+    "population": 73685,
+    "gdp_usd": 1083240000.0
+   },
+   {
+    "country": "Aruba",
+    "code": "ABW",
+    "year": 1994,
+    "population": 77595,
+    "gdp_usd": 1245810000.0
+   },
+   {
+    "country": "Aruba",
+    "code": "ABW",
+    "year": 1995,
+    "population": 79805,
+    "gdp_usd": 1320670000.0
+   }
+  ],
+  "limitations": [
+   "Current US dollars mix real growth, inflation and exchange rates.",
+   "GDP is missing for some economies and years, and not at random.",
+   "Values are revised when national accounts are updated."
+  ],
+  "questions": [
+   {
+    "level": "Descriptive",
+    "q": "Which economies have the longest gaps in reported GDP?"
+   },
+   {
+    "level": "Comparative",
+    "q": "How does the spread of GDP per person differ between 1990 and 2024?"
+   },
+   {
+    "level": "Predictive",
+    "q": "Can population growth over one decade predict the next?"
+   },
+   {
+    "level": "Explanatory",
+    "q": "How much of the variation in nominal GDP growth is shared across countries in a year?"
+   }
+  ],
+  "methods": [
+   "SQL aggregation and joins",
+   "Missing-data description",
+   "Log growth rates"
+  ],
+  "avoid": [
+   "Calling nominal dollar growth an improvement in living standards.",
+   "Ignoring missing years when ranking countries."
+  ]
+ },
+ {
+  "id": "penguins",
+  "title": "Palmer penguins",
+  "publisher": "Palmer Station LTER; packaged by Horst, Hill and Gorman",
+  "source": "palmerpenguins R package",
+  "url": "https://github.com/allisonhorst/palmerpenguins",
+  "license": "CC0 1.0",
+  "geography": "Palmer Archipelago, Antarctica",
+  "time": "2007–2009",
+  "design": "Observational field sample of nesting adults on three islands. Not a random sample of each species.",
+  "n": 344,
+  "kind": "public",
+  "domains": [
+   "Education",
+   "Machine learning"
+  ],
+  "bytes": 15203,
+  "sha256": "1867a776a83379df4219f227bb1effb967da12adb13732127c8c8d120434c29b",
+  "sourceSha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
+  "variables": [
+   {
+    "name": "species",
+    "meaning": "Adelie, Chinstrap or Gentoo",
+    "missing": 0,
+    "type": "text"
+   },
+   {
+    "name": "island",
+    "meaning": "Biscoe, Dream or Torgersen",
+    "missing": 0,
+    "type": "text"
+   },
+   {
+    "name": "bill_length_mm",
+    "meaning": "Bill length, mm",
+    "missing": 2,
+    "type": "number"
+   },
+   {
+    "name": "bill_depth_mm",
+    "meaning": "Bill depth, mm",
+    "missing": 2,
+    "type": "number"
+   },
+   {
+    "name": "flipper_length_mm",
+    "meaning": "Flipper length, mm",
+    "missing": 2,
+    "type": "number"
+   },
+   {
+    "name": "body_mass_g",
+    "meaning": "Body mass, g",
+    "missing": 2,
+    "type": "number"
+   },
+   {
+    "name": "sex",
+    "meaning": "female or male",
+    "missing": 11,
+    "type": "text"
+   },
+   {
+    "name": "year",
+    "meaning": "Study year",
+    "missing": 0,
+    "type": "number"
+   }
+  ],
+  "preview": [
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length_mm": 39.1,
+    "bill_depth_mm": 18.7,
+    "flipper_length_mm": 181.0,
+    "body_mass_g": 3750.0,
+    "sex": "male",
+    "year": 2007
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length_mm": 39.5,
+    "bill_depth_mm": 17.4,
+    "flipper_length_mm": 186.0,
+    "body_mass_g": 3800.0,
+    "sex": "female",
+    "year": 2007
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length_mm": 40.3,
+    "bill_depth_mm": 18.0,
+    "flipper_length_mm": 195.0,
+    "body_mass_g": 3250.0,
+    "sex": "female",
+    "year": 2007
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length_mm": null,
+    "bill_depth_mm": null,
+    "flipper_length_mm": null,
+    "body_mass_g": null,
+    "sex": null,
+    "year": 2007
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length_mm": 36.7,
+    "bill_depth_mm": 19.3,
+    "flipper_length_mm": 193.0,
+    "body_mass_g": 3450.0,
+    "sex": "female",
+    "year": 2007
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length_mm": 39.3,
+    "bill_depth_mm": 20.6,
+    "flipper_length_mm": 190.0,
+    "body_mass_g": 3650.0,
+    "sex": "male",
+    "year": 2007
+   }
+  ],
+  "limitations": [
+   "Species and island are entangled: two species were seen on only one island each.",
+   "Sex is missing for some birds.",
+   "Pooling species reverses the bill length and depth relationship."
+  ],
+  "questions": [
+   {
+    "level": "Descriptive",
+    "q": "What is the spread of body mass within each species?"
+   },
+   {
+    "level": "Comparative",
+    "q": "Do bill depths differ between species once sex is accounted for?"
+   },
+   {
+    "level": "Predictive",
+    "q": "How well can species be classified from bill measurements on birds held out of training?"
+   },
+   {
+    "level": "Explanatory",
+    "q": "Why does the bill length–depth slope change sign when species are separated?"
+   }
+  ],
+  "methods": [
+   "Welch t-test, ANOVA",
+   "Regression with a categorical predictor",
+   "k-nearest neighbours with cross-validation"
+  ],
+  "avoid": [
+   "Generalising to all penguins of a species.",
+   "Reporting the pooled slope without the by-species slopes."
+  ]
+ },
+ {
+  "id": "mauna-loa-co2",
+  "title": "Atmospheric CO₂ at Mauna Loa, yearly means",
+  "publisher": "NOAA Global Monitoring Laboratory",
+  "source": "Trends in Atmospheric Carbon Dioxide, packaged by DataHub",
+  "url": "https://gml.noaa.gov/ccgg/trends/",
+  "license": "Public domain (U.S. government). Acknowledge NOAA GML; no endorsement implied.",
+  "geography": "Mauna Loa, Hawaii",
+  "time": "1959–2025, yearly",
+  "design": "Continuous instrument record at one high-altitude site.",
+  "n": 67,
+  "kind": "public",
+  "domains": [
+   "Climate",
+   "Sustainability"
+  ],
+  "bytes": 1164,
+  "sha256": "7fae2fc535429cf617f2e16bf176ddd81a0a99be8bac5397e1ef896a0b4bf401",
+  "sourceSha256": "78b9aa5d8c3f5af2f072b13958651740f9f601f3aa569c86e3ad8a2d5b80d258",
+  "variables": [
+   {
+    "name": "year",
+    "meaning": "Calendar year",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "co2_ppm",
+    "meaning": "Mean CO₂, parts per million in dry air",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "uncertainty_ppm",
+    "meaning": "Reported uncertainty, ppm",
+    "missing": 0,
+    "type": "number"
+   }
+  ],
+  "preview": [
+   {
+    "year": 1959,
+    "co2_ppm": 315.98,
+    "uncertainty_ppm": 0.12
+   },
+   {
+    "year": 1960,
+    "co2_ppm": 316.91,
+    "uncertainty_ppm": 0.12
+   },
+   {
+    "year": 1961,
+    "co2_ppm": 317.64,
+    "uncertainty_ppm": 0.12
+   },
+   {
+    "year": 1962,
+    "co2_ppm": 318.45,
+    "uncertainty_ppm": 0.12
+   },
+   {
+    "year": 1963,
+    "co2_ppm": 318.99,
+    "uncertainty_ppm": 0.12
+   },
+   {
+    "year": 1964,
+    "co2_ppm": 319.62,
+    "uncertainty_ppm": 0.12
+   }
+  ],
+  "limitations": [
+   "One site, although it is well mixed and tracks the global mean closely.",
+   "Yearly means hide the seasonal cycle.",
+   "Neighbouring years are strongly correlated."
+  ],
+  "questions": [
+   {
+    "level": "Descriptive",
+    "q": "By how much did CO₂ rise in each decade?"
+   },
+   {
+    "level": "Comparative",
+    "q": "Was the yearly increase larger after 2000 than before?"
+   },
+   {
+    "level": "Predictive",
+    "q": "Which forecasts the last ten years better: a straight line or a quadratic trained on earlier data?"
+   },
+   {
+    "level": "Explanatory",
+    "q": "Does a quadratic trend leave correlated residuals?"
+   }
+  ],
+  "methods": [
+   "Trend regression with a residual autocorrelation check",
+   "Rolling-origin forecast evaluation"
+  ],
+  "avoid": [
+   "Using ordinary standard errors on an autocorrelated trend.",
+   "Extrapolating a polynomial by several decades."
+  ]
+ },
+ {
+  "id": "global-temperature",
+  "title": "Global mean surface temperature anomaly",
+  "publisher": "NASA Goddard Institute for Space Studies",
+  "source": "GISTEMP v4 yearly means, packaged by DataHub",
+  "url": "https://data.giss.nasa.gov/gistemp/",
+  "license": "Public domain (NASA, U.S. government). No endorsement implied.",
+  "geography": "Global",
+  "time": "1880–2025, yearly",
+  "design": "Statistical combination of station and sea-surface records.",
+  "n": 146,
+  "kind": "public",
+  "domains": [
+   "Climate"
+  ],
+  "bytes": 1800,
+  "sha256": "7ce4e6b41e197bfaea913d21fdb60a30a05364488bc8d58552748276531c1b74",
+  "sourceSha256": "46fc6fb42aaba874d41530d9fd976ca48af28ef8a070e08d5c3a5602648bf456",
+  "variables": [
+   {
+    "name": "year",
+    "meaning": "Calendar year",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "anomaly_c",
+    "meaning": "Difference from the 1951–1980 mean, °C",
+    "missing": 0,
+    "type": "number"
+   }
+  ],
+  "preview": [
+   {
+    "year": 1880,
+    "anomaly_c": -0.1708
+   },
+   {
+    "year": 1881,
+    "anomaly_c": -0.0883
+   },
+   {
+    "year": 1882,
+    "anomaly_c": -0.1133
+   },
+   {
+    "year": 1883,
+    "anomaly_c": -0.1742
+   },
+   {
+    "year": 1884,
+    "anomaly_c": -0.285
+   },
+   {
+    "year": 1885,
+    "anomaly_c": -0.335
+   }
+  ],
+  "limitations": [
+   "Early years rest on fewer stations, so their uncertainty is larger. This file does not carry it.",
+   "Anomalies are not absolute temperatures.",
+   "Autocorrelated."
+  ],
+  "questions": [
+   {
+    "level": "Descriptive",
+    "q": "What were the ten warmest years in the record?"
+   },
+   {
+    "level": "Comparative",
+    "q": "How does the trend differ before and after 1970?"
+   },
+   {
+    "level": "Predictive",
+    "q": "How well does a trend fitted to 1970–2010 predict later years?"
+   },
+   {
+    "level": "Explanatory",
+    "q": "How closely do yearly anomalies follow CO₂ once both series are detrended?"
+   }
+  ],
+  "methods": [
+   "Segmented regression",
+   "Time-series cross-validation"
+  ],
+  "avoid": [
+   "Regressing one trending series on another and reading R² as evidence of a mechanism. The physics is established by other evidence, not by this regression."
+  ]
+ },
+ {
+  "id": "longley",
+  "title": "Longley macroeconomic data",
+  "publisher": "J. W. Longley (1967); certified by NIST StRD",
+  "source": "statsmodels datasets, checked by NIST as a hard test of regression software",
+  "url": "https://www.itl.nist.gov/div898/strd/lls/data/Longley.shtml",
+  "license": "Public domain",
+  "geography": "United States",
+  "time": "1947–1962, yearly",
+  "design": "A complete short time series of official aggregates.",
+  "n": 16,
+  "kind": "public",
+  "domains": [
+   "Economics"
+  ],
+  "bytes": 709,
+  "sha256": "ffe5043f86b204c3dd46f6f3d8a611abfbdf2a30cb0178ae8317d5501deee5d3",
+  "sourceSha256": null,
+  "variables": [
+   {
+    "name": "employed",
+    "meaning": "Total employment",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "gnp_deflator",
+    "meaning": "GNP implicit price deflator (1954 = 100)",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "gnp",
+    "meaning": "Gross national product",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "unemployed",
+    "meaning": "Number unemployed",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "armed_forces",
+    "meaning": "Size of the armed forces",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "population",
+    "meaning": "Non-institutional population aged 14 and over",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "year",
+    "meaning": "Year",
+    "missing": 0,
+    "type": "number"
+   }
+  ],
+  "preview": [
+   {
+    "employed": 60323,
+    "gnp_deflator": 83.0,
+    "gnp": 234289,
+    "unemployed": 2356,
+    "armed_forces": 1590,
+    "population": 107608,
+    "year": 1947
+   },
+   {
+    "employed": 61122,
+    "gnp_deflator": 88.5,
+    "gnp": 259426,
+    "unemployed": 2325,
+    "armed_forces": 1456,
+    "population": 108632,
+    "year": 1948
+   },
+   {
+    "employed": 60171,
+    "gnp_deflator": 88.2,
+    "gnp": 258054,
+    "unemployed": 3682,
+    "armed_forces": 1616,
+    "population": 109773,
+    "year": 1949
+   },
+   {
+    "employed": 61187,
+    "gnp_deflator": 89.5,
+    "gnp": 284599,
+    "unemployed": 3351,
+    "armed_forces": 1650,
+    "population": 110929,
+    "year": 1950
+   },
+   {
+    "employed": 63221,
+    "gnp_deflator": 96.2,
+    "gnp": 328975,
+    "unemployed": 2099,
+    "armed_forces": 3099,
+    "population": 112075,
+    "year": 1951
+   },
+   {
+    "employed": 63639,
+    "gnp_deflator": 98.1,
+    "gnp": 346999,
+    "unemployed": 1932,
+    "armed_forces": 3594,
+    "population": 113270,
+    "year": 1952
+   }
+  ],
+  "limitations": [
+   "Sixteen observations and six predictors.",
+   "Predictors are almost collinear.",
+   "Useful for testing software, not for learning about employment."
+  ],
+  "questions": [
+   {
+    "level": "Descriptive",
+    "q": "How strongly are the predictors correlated with each other?"
+   },
+   {
+    "level": "Comparative",
+    "q": "How do coefficients change when one year is dropped?"
+   },
+   {
+    "level": "Predictive",
+    "q": "Does the full model predict a held-out year better than a trend alone?"
+   },
+   {
+    "level": "Explanatory",
+    "q": "Which coefficients are identified in any useful sense, given their variance inflation?"
+   }
+  ],
+  "methods": [
+   "QR least squares",
+   "Variance inflation factors",
+   "Ridge regression"
+  ],
+  "avoid": [
+   "Interpreting individual coefficients.",
+   "Treating the p-values as evidence about the economy."
+  ]
+ },
+ {
+  "id": "tutoring-trial",
+  "title": "Simulated tutoring trial, blocked by school",
+  "publisher": "TheoremDrive",
+  "source": "TheoremDrive simulation (validation/data-build/build_datasets.py)",
+  "url": "https://github.com/sahiljangra12/theorem-drive/blob/main/validation/data-build/build_datasets.py",
+  "license": "CC BY 4.0",
+  "geography": "None: simulated",
+  "time": "None: simulated",
+  "design": "Randomised: within each of 20 schools, 10 of 20 students were assigned to tutoring.",
+  "n": 400,
+  "kind": "simulated",
+  "domains": [
+   "Education"
+  ],
+  "bytes": 7193,
+  "sha256": "cc3b801f8b7720422f28f205fc34179fca21b35ec2afb45a2e514abc8e1f2163",
+  "sourceSha256": null,
+  "variables": [
+   {
+    "name": "student",
+    "meaning": "Student identifier",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "school",
+    "meaning": "School (the randomisation block)",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "tutoring",
+    "meaning": "1 = assigned to tutoring",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "pretest",
+    "meaning": "Score before the trial",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "posttest",
+    "meaning": "Score after the trial",
+    "missing": 0,
+    "type": "number"
+   }
+  ],
+  "preview": [
+   {
+    "student": 1,
+    "school": 1,
+    "tutoring": 0,
+    "pretest": 37.6,
+    "posttest": 31.9
+   },
+   {
+    "student": 2,
+    "school": 1,
+    "tutoring": 0,
+    "pretest": 25.2,
+    "posttest": 25.7
+   },
+   {
+    "student": 3,
+    "school": 1,
+    "tutoring": 1,
+    "pretest": 51.5,
+    "posttest": 52.9
+   },
+   {
+    "student": 4,
+    "school": 1,
+    "tutoring": 1,
+    "pretest": 52.9,
+    "posttest": 53.6
+   },
+   {
+    "student": 5,
+    "school": 1,
+    "tutoring": 1,
+    "pretest": 42.4,
+    "posttest": 46.4
+   },
+   {
+    "student": 6,
+    "school": 1,
+    "tutoring": 1,
+    "pretest": 49.2,
+    "posttest": 72.5
+   }
+  ],
+  "limitations": [
+   "Not real students. The true effect is 4 points for everyone.",
+   "No dropout and perfect compliance, which real trials rarely have."
+  ],
+  "questions": [
+   {
+    "level": "Descriptive",
+    "q": "Are the two arms balanced on the pretest?"
+   },
+   {
+    "level": "Comparative",
+    "q": "How do post-test scores differ between arms?"
+   },
+   {
+    "level": "Predictive",
+    "q": "How well does the pretest predict the post-test?"
+   },
+   {
+    "level": "Explanatory",
+    "q": "How much does adjusting for the pretest shrink the standard error?"
+   },
+   {
+    "level": "Causal",
+    "q": "What is the average effect of being assigned to tutoring? The random assignment identifies it."
+   }
+  ],
+  "methods": [
+   "Difference in means",
+   "Covariate adjustment",
+   "Block fixed effects",
+   "Randomisation inference"
+  ],
+  "avoid": [
+   "Presenting any number here as a finding about tutoring."
+  ]
+ },
+ {
+  "id": "training-program",
+  "title": "Simulated job-training study with self-selection",
+  "publisher": "TheoremDrive",
+  "source": "TheoremDrive simulation (validation/data-build/build_datasets.py)",
+  "url": "https://github.com/sahiljangra12/theorem-drive/blob/main/validation/data-build/build_datasets.py",
+  "license": "CC BY 4.0",
+  "geography": "None: simulated",
+  "time": "None: simulated",
+  "design": "Observational: motivated and better-educated people were more likely to enrol.",
+  "n": 1000,
+  "kind": "simulated",
+  "domains": [
+   "Education"
+  ],
+  "bytes": 23940,
+  "sha256": "f132c6aa2925c39d4e2663a82d6abbf6d14a430f8497738ee4b7355a79d0e28c",
+  "sourceSha256": null,
+  "variables": [
+   {
+    "name": "id",
+    "meaning": "Person identifier",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "age",
+    "meaning": "Age in years",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "education",
+    "meaning": "Years of schooling",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "motivation",
+    "meaning": "Motivation score. In real data this would be unmeasured.",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "training",
+    "meaning": "1 = enrolled",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "wage",
+    "meaning": "Hourly wage after the program",
+    "missing": 0,
+    "type": "number"
+   }
+  ],
+  "preview": [
+   {
+    "id": 1,
+    "age": 44,
+    "education": 14,
+    "motivation": 0.626,
+    "training": 1,
+    "wage": 18.5
+   },
+   {
+    "id": 2,
+    "age": 49,
+    "education": 14,
+    "motivation": 2.164,
+    "training": 1,
+    "wage": 27.1
+   },
+   {
+    "id": 3,
+    "age": 25,
+    "education": 14,
+    "motivation": 0.956,
+    "training": 1,
+    "wage": 21.22
+   },
+   {
+    "id": 4,
+    "age": 28,
+    "education": 8,
+    "motivation": -1.08,
+    "training": 0,
+    "wage": 2.08
+   },
+   {
+    "id": 5,
+    "age": 26,
+    "education": 8,
+    "motivation": -0.594,
+    "training": 0,
+    "wage": 8.19
+   },
+   {
+    "id": 6,
+    "age": 43,
+    "education": 14,
+    "motivation": 0.861,
+    "training": 0,
+    "wage": 18.67
+   }
+  ],
+  "limitations": [
+   "Not real people. The true effect is 1.5 per hour.",
+   "Real studies would not hold the motivation column, so hiding it is part of the exercise."
+  ],
+  "questions": [
+   {
+    "level": "Descriptive",
+    "q": "Who enrolled?"
+   },
+   {
+    "level": "Comparative",
+    "q": "How far apart are mean wages for enrolled and not enrolled people?"
+   },
+   {
+    "level": "Predictive",
+    "q": "How well can wages be predicted without the training variable?"
+   },
+   {
+    "level": "Explanatory",
+    "q": "How much of the raw gap is accounted for by education and age?"
+   },
+   {
+    "level": "Causal",
+    "q": "Which adjustment set recovers the true effect, and which would you have in practice?"
+   }
+  ],
+  "methods": [
+   "Regression adjustment",
+   "Inverse-probability weighting",
+   "Matching",
+   "Sensitivity analysis"
+  ],
+  "avoid": [
+   "Reporting the raw gap as the effect of training."
+  ]
+ },
+ {
+  "id": "policy-panel",
+  "title": "Simulated city panel for difference-in-differences",
+  "publisher": "TheoremDrive",
+  "source": "TheoremDrive simulation (validation/data-build/build_datasets.py)",
+  "url": "https://github.com/sahiljangra12/theorem-drive/blob/main/validation/data-build/build_datasets.py",
+  "license": "CC BY 4.0",
+  "geography": "None: simulated",
+  "time": "None: simulated (years are labels)",
+  "design": "A balanced panel of 60 cities over 10 years. 24 cities adopt a policy together in 2015.",
+  "n": 600,
+  "kind": "simulated",
+  "domains": [
+   "Public policy",
+   "Urban development"
+  ],
+  "bytes": 10673,
+  "sha256": "7bb2be11e03461251bf6f3dbe9c636aac32695a4d60501fe8241bc8f40a81604",
+  "sourceSha256": null,
+  "variables": [
+   {
+    "name": "city",
+    "meaning": "City identifier",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "year",
+    "meaning": "Year label",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "ever_treated",
+    "meaning": "1 = adopts the policy at some point",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "policy",
+    "meaning": "1 = policy in force",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "pollution",
+    "meaning": "Pollution index",
+    "missing": 0,
+    "type": "number"
+   }
+  ],
+  "preview": [
+   {
+    "city": 1,
+    "year": 2010,
+    "ever_treated": 1,
+    "policy": 0,
+    "pollution": 47.49
+   },
+   {
+    "city": 1,
+    "year": 2011,
+    "ever_treated": 1,
+    "policy": 0,
+    "pollution": 50.99
+   },
+   {
+    "city": 1,
+    "year": 2012,
+    "ever_treated": 1,
+    "policy": 0,
+    "pollution": 48.81
+   },
+   {
+    "city": 1,
+    "year": 2013,
+    "ever_treated": 1,
+    "policy": 0,
+    "pollution": 52.82
+   },
+   {
+    "city": 1,
+    "year": 2014,
+    "ever_treated": 1,
+    "policy": 0,
+    "pollution": 49.48
+   },
+   {
+    "city": 1,
+    "year": 2015,
+    "ever_treated": 1,
+    "policy": 1,
+    "pollution": 48.35
+   }
+  ],
+  "limitations": [
+   "Not real cities. The true effect is −3 and parallel trends hold by construction.",
+   "Real policies are rarely adopted at one time by chance."
+  ],
+  "questions": [
+   {
+    "level": "Descriptive",
+    "q": "How did mean pollution move in each group?"
+   },
+   {
+    "level": "Comparative",
+    "q": "How large is the gap between groups before 2015?"
+   },
+   {
+    "level": "Predictive",
+    "q": "How well do pre-2015 trends predict 2015–2019 in untreated cities?"
+   },
+   {
+    "level": "Explanatory",
+    "q": "What does the event-study plot show before adoption?"
+   },
+   {
+    "level": "Causal",
+    "q": "What is the effect of the policy on adopting cities, if parallel trends hold?"
+   }
+  ],
+  "methods": [
+   "Two-way fixed effects with city-clustered errors",
+   "Event study"
+  ],
+  "avoid": [
+   "Treating flat pre-trends as proof that trends would have stayed parallel."
+  ]
+ },
+ {
+  "id": "scholarship-cutoff",
+  "title": "Simulated scholarship with a score cutoff",
+  "publisher": "TheoremDrive",
+  "source": "TheoremDrive simulation (validation/data-build/build_datasets.py)",
+  "url": "https://github.com/sahiljangra12/theorem-drive/blob/main/validation/data-build/build_datasets.py",
+  "license": "CC BY 4.0",
+  "geography": "None: simulated",
+  "time": "None: simulated",
+  "design": "A sharp rule: everyone scoring 60 or more receives the scholarship.",
+  "n": 900,
+  "kind": "simulated",
+  "domains": [
+   "Education"
+  ],
+  "bytes": 15839,
+  "sha256": "7660addf1e3712304821824251d4230e11953a758bec67a8219c7f5b485cda2f",
+  "sourceSha256": null,
+  "variables": [
+   {
+    "name": "id",
+    "meaning": "Applicant identifier",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "score",
+    "meaning": "Admission score, 0–100 (the running variable)",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "scholarship",
+    "meaning": "1 = awarded",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "gpa",
+    "meaning": "Later grade average",
+    "missing": 0,
+    "type": "number"
+   }
+  ],
+  "preview": [
+   {
+    "id": 1,
+    "score": 83.86,
+    "scholarship": 1,
+    "gpa": 2.963
+   },
+   {
+    "id": 2,
+    "score": 69.21,
+    "scholarship": 1,
+    "gpa": 3.618
+   },
+   {
+    "id": 3,
+    "score": 21.61,
+    "scholarship": 0,
+    "gpa": 2.197
+   },
+   {
+    "id": 4,
+    "score": 12.54,
+    "scholarship": 0,
+    "gpa": 1.368
+   },
+   {
+    "id": 5,
+    "score": 37.51,
+    "scholarship": 0,
+    "gpa": 2.941
+   },
+   {
+    "id": 6,
+    "score": 75.39,
+    "scholarship": 1,
+    "gpa": 3.504
+   }
+  ],
+  "limitations": [
+   "Not real students. The true jump at the cutoff is 0.25.",
+   "No manipulation of scores, which must be checked in real data."
+  ],
+  "questions": [
+   {
+    "level": "Descriptive",
+    "q": "How are scores distributed around 60?"
+   },
+   {
+    "level": "Comparative",
+    "q": "How different are later grades above and below the cutoff?"
+   },
+   {
+    "level": "Predictive",
+    "q": "How well does a straight line in the score predict grades?"
+   },
+   {
+    "level": "Explanatory",
+    "q": "How does the estimate change with the bandwidth?"
+   },
+   {
+    "level": "Causal",
+    "q": "What is the effect of the award for applicants at the cutoff?"
+   }
+  ],
+  "methods": [
+   "Local linear regression",
+   "Bandwidth sensitivity",
+   "Density check at the cutoff"
+  ],
+  "avoid": [
+   "Applying the effect at the cutoff to applicants far from it."
+  ]
+ },
+ {
+  "id": "correlated-predictors",
+  "title": "Simulated regression with correlated predictors",
+  "publisher": "TheoremDrive",
+  "source": "TheoremDrive simulation (validation/data-build/build_datasets.py)",
+  "url": "https://github.com/sahiljangra12/theorem-drive/blob/main/validation/data-build/build_datasets.py",
+  "license": "CC BY 4.0",
+  "geography": "None: simulated",
+  "time": "None: simulated",
+  "design": "Independent rows. x1–x4 share a common factor; x5–x12 are independent noise variables.",
+  "n": 120,
+  "kind": "simulated",
+  "domains": [
+   "Machine learning"
+  ],
+  "bytes": 11563,
+  "sha256": "dab04437c23613621904fdaf87bf8bfa73e5b47af7323e11319e94d3625ff25b",
+  "sourceSha256": null,
+  "variables": [
+   {
+    "name": "y",
+    "meaning": "Outcome: 1.2·x1 + 0.8·x5 − 0.6·x6 + noise",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "x1",
+    "meaning": "Predictor sharing a common factor",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "x2",
+    "meaning": "Predictor sharing a common factor",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "x3",
+    "meaning": "Predictor sharing a common factor",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "x4",
+    "meaning": "Predictor sharing a common factor",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "x5",
+    "meaning": "Independent predictor",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "x6",
+    "meaning": "Independent predictor",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "x7",
+    "meaning": "Independent predictor",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "x8",
+    "meaning": "Independent predictor",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "x9",
+    "meaning": "Independent predictor",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "x10",
+    "meaning": "Independent predictor",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "x11",
+    "meaning": "Independent predictor",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "x12",
+    "meaning": "Independent predictor",
+    "missing": 0,
+    "type": "number"
+   }
+  ],
+  "preview": [
+   {
+    "y": -0.7392,
+    "x1": 0.0761,
+    "x2": 0.4317,
+    "x3": 0.0096,
+    "x4": 0.2575,
+    "x5": -1.5764,
+    "x6": -0.6823,
+    "x7": -0.847,
+    "x8": 1.6652,
+    "x9": -0.4993,
+    "x10": 0.243,
+    "x11": -0.9389,
+    "x12": 1.4513
+   },
+   {
+    "y": -1.3101,
+    "x1": 1.3654,
+    "x2": 1.3331,
+    "x3": 1.1096,
+    "x4": 1.0271,
+    "x5": -1.3761,
+    "x6": 1.1905,
+    "x7": -0.1063,
+    "x8": 0.845,
+    "x9": 0.3334,
+    "x10": 2.6637,
+    "x11": 0.0048,
+    "x12": -1.7278
+   },
+   {
+    "y": 4.0642,
+    "x1": 2.7427,
+    "x2": 2.5924,
+    "x3": 1.2806,
+    "x4": 1.8765,
+    "x5": -0.1932,
+    "x6": -0.9362,
+    "x7": 0.5438,
+    "x8": 0.5236,
+    "x9": 0.1481,
+    "x10": -0.276,
+    "x11": -2.1786,
+    "x12": -0.8239
+   },
+   {
+    "y": 0.8118,
+    "x1": 0.3551,
+    "x2": 0.0187,
+    "x3": 0.0373,
+    "x4": 0.1864,
+    "x5": -0.2956,
+    "x6": 0.17,
+    "x7": -1.2564,
+    "x8": -0.3286,
+    "x9": 0.216,
+    "x10": 1.4524,
+    "x11": -0.6495,
+    "x12": -2.0737
+   },
+   {
+    "y": -0.8601,
+    "x1": -0.5714,
+    "x2": 0.4071,
+    "x3": 0.0037,
+    "x4": 0.0476,
+    "x5": -0.138,
+    "x6": -0.4236,
+    "x7": 0.8092,
+    "x8": -0.1834,
+    "x9": 0.2877,
+    "x10": 0.3668,
+    "x11": 0.9178,
+    "x12": 1.1176
+   },
+   {
+    "y": 2.5315,
+    "x1": 1.5651,
+    "x2": 0.8994,
+    "x3": 0.8423,
+    "x4": 0.8705,
+    "x5": 0.2941,
+    "x6": 0.9165,
+    "x7": 0.8588,
+    "x8": 0.2586,
+    "x9": 0.3085,
+    "x10": 0.9844,
+    "x11": -0.5085,
+    "x12": -1.7828
+   }
+  ],
+  "limitations": [
+   "Simulated. Only x1, x5 and x6 truly matter."
+  ],
+  "questions": [
+   {
+    "level": "Descriptive",
+    "q": "What does the correlation matrix look like?"
+   },
+   {
+    "level": "Comparative",
+    "q": "How do ridge and lasso coefficients differ?"
+   },
+   {
+    "level": "Predictive",
+    "q": "Which penalty gives the lowest cross-validated error?"
+   },
+   {
+    "level": "Explanatory",
+    "q": "Why does the lasso sometimes choose x2 instead of x1?"
+   }
+  ],
+  "methods": [
+   "Ridge, lasso, elastic net",
+   "Nested cross-validation"
+  ],
+  "avoid": [
+   "Reading a zero lasso coefficient as proof that a variable has no effect."
+  ]
+ },
+ {
+  "id": "quality-control",
+  "title": "Simulated production line with a shift",
+  "publisher": "TheoremDrive",
+  "source": "TheoremDrive simulation (validation/data-build/build_datasets.py)",
+  "url": "https://github.com/sahiljangra12/theorem-drive/blob/main/validation/data-build/build_datasets.py",
+  "license": "CC BY 4.0",
+  "geography": "None: simulated",
+  "time": "None: simulated",
+  "design": "Five consecutive parts measured in each of 40 batches.",
+  "n": 200,
+  "kind": "simulated",
+  "domains": [
+   "Education"
+  ],
+  "bytes": 2486,
+  "sha256": "a3204d45da827f04da699e4a4e947cf43bb1a214dc406b15edc4afb63f5ce417",
+  "sourceSha256": null,
+  "variables": [
+   {
+    "name": "batch",
+    "meaning": "Batch number, in time order",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "item",
+    "meaning": "Part within batch",
+    "missing": 0,
+    "type": "number"
+   },
+   {
+    "name": "diameter_mm",
+    "meaning": "Measured diameter, mm",
+    "missing": 0,
+    "type": "number"
+   }
+  ],
+  "preview": [
+   {
+    "batch": 1,
+    "item": 1,
+    "diameter_mm": 10.0441
+   },
+   {
+    "batch": 1,
+    "item": 2,
+    "diameter_mm": 10.0162
+   },
+   {
+    "batch": 1,
+    "item": 3,
+    "diameter_mm": 10.0246
+   },
+   {
+    "batch": 1,
+    "item": 4,
+    "diameter_mm": 9.9916
+   },
+   {
+    "batch": 1,
+    "item": 5,
+    "diameter_mm": 10.0479
+   },
+   {
+    "batch": 2,
+    "item": 1,
+    "diameter_mm": 9.9238
+   }
+  ],
+  "limitations": [
+   "Simulated. The mean moves from 10.00 to 10.06 mm after batch 28."
+  ],
+  "questions": [
+   {
+    "level": "Descriptive",
+    "q": "What are the batch means and ranges?"
+   },
+   {
+    "level": "Comparative",
+    "q": "Do the first and last ten batches differ?"
+   },
+   {
+    "level": "Predictive",
+    "q": "At which batch would a 3-sigma chart have raised an alarm?"
+   },
+   {
+    "level": "Explanatory",
+    "q": "Is the change a shift in mean or in spread?"
+   }
+  ],
+  "methods": [
+   "Control charts",
+   "Bayesian updating of a mean",
+   "Welch t-test"
+  ],
+  "avoid": [
+   "Choosing the before-and-after split by eye and then testing it as if it had been planned."
+  ]
+ }
+]

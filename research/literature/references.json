@@ -1,0 +1,835 @@
+{
+ "source": "Crossref REST API",
+ "references": [
+  {
+   "key": "welch1947",
+   "doi": "10.1093/biomet/34.1-2.28",
+   "title": "THE GENERALIZATION OF ‘STUDENT'S’ PROBLEM WHEN SEVERAL DIFFERENT POPULATION VARLANCES ARE INVOLVED",
+   "authors": [
+    "B. L. WELCH"
+   ],
+   "container": "Biometrika",
+   "year": 1947,
+   "volume": "34",
+   "issue": "1-2",
+   "page": "28-35",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "zimmerman2004",
+   "doi": "10.1348/000711004849222",
+   "title": "A note on preliminary tests of equality of variances",
+   "authors": [
+    "Donald W. Zimmerman"
+   ],
+   "container": "British Journal of Mathematical and Statistical Psychology",
+   "year": 2004,
+   "volume": "57",
+   "issue": "1",
+   "page": "173-181",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "brownforsythe1974",
+   "doi": "10.1080/01621459.1974.10482955",
+   "title": "Robust Tests for the Equality of Variances",
+   "authors": [
+    "Morton B. Brown",
+    "Alan B. Forsythe"
+   ],
+   "container": "Journal of the American Statistical Association",
+   "year": 1974,
+   "volume": "69",
+   "issue": "346",
+   "page": "364-367",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "bcd2001",
+   "doi": "10.1214/ss/1009213286",
+   "title": "Interval Estimation for a Binomial Proportion",
+   "authors": [
+    "Lawrence D. Brown",
+    "T. Tony Cai",
+    "Anirban DasGupta"
+   ],
+   "container": "Statistical Science",
+   "year": 2001,
+   "volume": "16",
+   "issue": "2",
+   "page": "101-133",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "wilson1927",
+   "doi": "10.1080/01621459.1927.10502953",
+   "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+   "authors": [
+    "Edwin B. Wilson"
+   ],
+   "container": "Journal of the American Statistical Association",
+   "year": 1927,
+   "volume": "22",
+   "issue": "158",
+   "page": "209-212",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "clopper1934",
+   "doi": "10.1093/biomet/26.4.404",
+   "title": "THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL",
+   "authors": [
+    "C. J. CLOPPER",
+    "E. S. PEARSON"
+   ],
+   "container": "Biometrika",
+   "year": 1934,
+   "volume": "26",
+   "issue": "4",
+   "page": "404-413",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "agresti1998",
+   "doi": "10.1080/00031305.1998.10480550",
+   "title": "Approximate is Better than “Exact” for Interval Estimation of Binomial Proportions",
+   "authors": [
+    "Alan Agresti",
+    "Brent A. Coull"
+   ],
+   "container": "The American Statistician",
+   "year": 1998,
+   "volume": "52",
+   "issue": "2",
+   "page": "119-126",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "efron1979",
+   "doi": "10.1214/aos/1176344552",
+   "title": "Bootstrap Methods: Another Look at the Jackknife",
+   "authors": [
+    "B. Efron"
+   ],
+   "container": "The Annals of Statistics",
+   "year": 1979,
+   "volume": "7",
+   "issue": "1",
+   "page": "1-26",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "efron1987",
+   "doi": "10.1080/01621459.1987.10478410",
+   "title": "Better Bootstrap Confidence Intervals",
+   "authors": [
+    "Bradley Efron"
+   ],
+   "container": "Journal of the American Statistical Association",
+   "year": 1987,
+   "volume": "82",
+   "issue": "397",
+   "page": "171-185",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "tibshirani1996",
+   "doi": "10.1111/j.2517-6161.1996.tb02080.x",
+   "title": "Regression Shrinkage and Selection Via the Lasso",
+   "authors": [
+    "Robert Tibshirani"
+   ],
+   "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+   "year": 1996,
+   "volume": "58",
+   "issue": "1",
+   "page": "267-288",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "hoerl1970",
+   "doi": "10.1080/00401706.1970.10488634",
+   "title": "Ridge Regression: Biased Estimation for Nonorthogonal Problems",
+   "authors": [
+    "Arthur E. Hoerl",
+    "Robert W. Kennard"
+   ],
+   "container": "Technometrics",
+   "year": 1970,
+   "volume": "12",
+   "issue": "1",
+   "page": "55-67",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "zou2005",
+   "doi": "10.1111/j.1467-9868.2005.00503.x",
+   "title": "Regularization and Variable Selection Via the Elastic Net",
+   "authors": [
+    "Hui Zou",
+    "Trevor Hastie"
+   ],
+   "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+   "year": 2005,
+   "volume": "67",
+   "issue": "2",
+   "page": "301-320",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "rubin1974",
+   "doi": "10.1037/h0037350",
+   "title": "Estimating causal effects of treatments in randomized and nonrandomized studies.",
+   "authors": [
+    "Donald B. Rubin"
+   ],
+   "container": "Journal of Educational Psychology",
+   "year": 1974,
+   "volume": "66",
+   "issue": "5",
+   "page": "688-701",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "holland1986",
+   "doi": "10.1080/01621459.1986.10478354",
+   "title": "Statistics and Causal Inference",
+   "authors": [
+    "Paul W. Holland"
+   ],
+   "container": "Journal of the American Statistical Association",
+   "year": 1986,
+   "volume": "81",
+   "issue": "396",
+   "page": "945-960",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "rosenbaum1983",
+   "doi": "10.1093/biomet/70.1.41",
+   "title": "The central role of the propensity score in observational studies for causal effects",
+   "authors": [
+    "PAUL R. ROSENBAUM",
+    "DONALD B. RUBIN"
+   ],
+   "container": "Biometrika",
+   "year": 1983,
+   "volume": "70",
+   "issue": "1",
+   "page": "41-55",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "pearl1995",
+   "doi": "10.1093/biomet/82.4.669",
+   "title": "Causal diagrams for empirical research",
+   "authors": [
+    "JUDEA PEARL"
+   ],
+   "container": "Biometrika",
+   "year": 1995,
+   "volume": "82",
+   "issue": "4",
+   "page": "669-688",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "angrist1996",
+   "doi": "10.1080/01621459.1996.10476902",
+   "title": "Identification of Causal Effects Using Instrumental Variables",
+   "authors": [
+    "Joshua D. Angrist",
+    "Guido W. Imbens",
+    "Donald B. Rubin"
+   ],
+   "container": "Journal of the American Statistical Association",
+   "year": 1996,
+   "volume": "91",
+   "issue": "434",
+   "page": "444-455",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "goodmanbacon2021",
+   "doi": "10.1016/j.jeconom.2021.03.014",
+   "title": "Difference-in-differences with variation in treatment timing",
+   "authors": [
+    "Andrew Goodman-Bacon"
+   ],
+   "container": "Journal of Econometrics",
+   "year": 2021,
+   "volume": "225",
+   "issue": "2",
+   "page": "254-277",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "callaway2021",
+   "doi": "10.1016/j.jeconom.2020.12.001",
+   "title": "Difference-in-Differences with multiple time periods",
+   "authors": [
+    "Brantly Callaway",
+    "Pedro H.C. Sant’Anna"
+   ],
+   "container": "Journal of Econometrics",
+   "year": 2021,
+   "volume": "225",
+   "issue": "2",
+   "page": "200-230",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "roth2022",
+   "doi": "10.1257/aeri.20210236",
+   "title": "Pretest with Caution: Event-Study Estimates after Testing for Parallel Trends",
+   "authors": [
+    "Jonathan Roth"
+   ],
+   "container": "American Economic Review: Insights",
+   "year": 2022,
+   "volume": "4",
+   "issue": "3",
+   "page": "305-322",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "myers2011",
+   "doi": "10.1093/aje/kwr364",
+   "title": "Effects of Adjusting for Instrumental Variables on Bias and Precision of Effect Estimates",
+   "authors": [
+    "Jessica A. Myers",
+    "Jeremy A. Rassen",
+    "Joshua J. Gagne",
+    "Krista F. Huybrechts",
+    "Sebastian Schneeweiss",
+    "Kenneth J. Rothman",
+    "Marshall M. Joffe",
+    "Robert J. Glynn"
+   ],
+   "container": "American Journal of Epidemiology",
+   "year": 2011,
+   "volume": "174",
+   "issue": "11",
+   "page": "1213-1222",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "bh1995",
+   "doi": "10.1111/j.2517-6161.1995.tb02031.x",
+   "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+   "authors": [
+    "Yoav Benjamini",
+    "Yosef Hochberg"
+   ],
+   "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+   "year": 1995,
+   "volume": "57",
+   "issue": "1",
+   "page": "289-300",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "white1980",
+   "doi": "10.2307/1912934",
+   "title": "A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct Test for Heteroskedasticity",
+   "authors": [
+    "Halbert White"
+   ],
+   "container": "Econometrica",
+   "year": 1980,
+   "volume": "48",
+   "issue": "4",
+   "page": "817",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "mackinnon1985",
+   "doi": "10.1016/0304-4076(85)90158-7",
+   "title": "Some heteroskedasticity-consistent covariance matrix estimators with improved finite sample properties",
+   "authors": [
+    "James G MacKinnon",
+    "Halbert White"
+   ],
+   "container": "Journal of Econometrics",
+   "year": 1985,
+   "volume": "29",
+   "issue": "3",
+   "page": "305-325",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "koenker1981",
+   "doi": "10.1016/0304-4076(81)90062-2",
+   "title": "A note on studentizing a test for heteroscedasticity",
+   "authors": [
+    "Roger Koenker"
+   ],
+   "container": "Journal of Econometrics",
+   "year": 1981,
+   "volume": "17",
+   "issue": "1",
+   "page": "107-112",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "cook1977",
+   "doi": "10.1080/00401706.1977.10489493",
+   "title": "Detection of Influential Observation in Linear Regression",
+   "authors": [
+    "R. Dennis Cook"
+   ],
+   "container": "Technometrics",
+   "year": 1977,
+   "volume": "19",
+   "issue": "1",
+   "page": "15-18",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "anscombe1973",
+   "doi": "10.1080/00031305.1973.10478966",
+   "title": "Graphs in Statistical Analysis",
+   "authors": [
+    "F. J. Anscombe"
+   ],
+   "container": "The American Statistician",
+   "year": 1973,
+   "volume": "27",
+   "issue": "1",
+   "page": "17-21",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "simpson1951",
+   "doi": "10.1111/j.2517-6161.1951.tb00088.x",
+   "title": "The Interpretation of Interaction in Contingency Tables",
+   "authors": [
+    "E. H. Simpson"
+   ],
+   "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+   "year": 1951,
+   "volume": "13",
+   "issue": "2",
+   "page": "238-241",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "longley1967",
+   "doi": "10.1080/01621459.1967.10500896",
+   "title": "An Appraisal of Least Squares Programs for the Electronic Computer from the Point of View of the User",
+   "authors": [
+    "James W. Longley"
+   ],
+   "container": "Journal of the American Statistical Association",
+   "year": 1967,
+   "volume": "62",
+   "issue": "319",
+   "page": "819-841",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "eckart1936",
+   "doi": "10.1007/BF02288367",
+   "title": "The Approximation of One Matrix by Another of Lower Rank",
+   "authors": [
+    "Carl Eckart",
+    "Gale Young"
+   ],
+   "container": "Psychometrika",
+   "year": 1936,
+   "volume": "1",
+   "issue": "3",
+   "page": "211-218",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "stone1974",
+   "doi": "10.1111/j.2517-6161.1974.tb00994.x",
+   "title": "Cross-Validatory Choice and Assessment of Statistical Predictions",
+   "authors": [
+    "M. Stone"
+   ],
+   "container": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+   "year": 1974,
+   "volume": "36",
+   "issue": "2",
+   "page": "111-133",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "cybenko1989",
+   "doi": "10.1007/BF02551274",
+   "title": "Approximation by superpositions of a sigmoidal function",
+   "authors": [
+    "G. Cybenko"
+   ],
+   "container": "Mathematics of Control, Signals, and Systems",
+   "year": 1989,
+   "volume": "2",
+   "issue": "4",
+   "page": "303-314",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "hotelling1933",
+   "doi": "10.1037/h0071325",
+   "title": "Analysis of a complex of statistical variables into principal components.",
+   "authors": [
+    "H. Hotelling"
+   ],
+   "container": "Journal of Educational Psychology",
+   "year": 1933,
+   "volume": "24",
+   "issue": "6",
+   "page": "417-441",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "pearson1901",
+   "doi": "10.1080/14786440109462720",
+   "title": "LIII.\n                    On lines and planes of closest fit to systems of points in space",
+   "authors": [
+    "Karl Pearson"
+   ],
+   "container": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+   "year": 1901,
+   "volume": "2",
+   "issue": "11",
+   "page": "559-572",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "varma2006",
+   "doi": "10.1186/1471-2105-7-91",
+   "title": "Bias in error estimation when using cross-validation for model selection",
+   "authors": [
+    "Sudhir Varma",
+    "Richard Simon"
+   ],
+   "container": "BMC Bioinformatics",
+   "year": 2006,
+   "volume": "7",
+   "issue": "1",
+   "page": null,
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "ambroise2002",
+   "doi": "10.1073/pnas.102102699",
+   "title": "Selection bias in gene extraction on the basis of microarray gene-expression data",
+   "authors": [
+    "Christophe Ambroise",
+    "Geoffrey J. McLachlan"
+   ],
+   "container": "Proceedings of the National Academy of Sciences",
+   "year": 2002,
+   "volume": "99",
+   "issue": "10",
+   "page": "6562-6566",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "student1908",
+   "doi": "10.1093/biomet/6.1.1",
+   "title": "The Probable Error of a Mean",
+   "authors": [
+    "Student"
+   ],
+   "container": "Biometrika",
+   "year": 1908,
+   "volume": "6",
+   "issue": "1",
+   "page": "1",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "rubin1976",
+   "doi": "10.1093/biomet/63.3.581",
+   "title": "Inference and missing data",
+   "authors": [
+    "DONALD B. RUBIN"
+   ],
+   "container": "Biometrika",
+   "year": 1976,
+   "volume": "63",
+   "issue": "3",
+   "page": "581-592",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "wasserstein2016",
+   "doi": "10.1080/00031305.2016.1154108",
+   "title": "The ASA Statement on\n                    p\n                    -Values: Context, Process, and Purpose",
+   "authors": [
+    "Ronald L. Wasserstein",
+    "Nicole A. Lazar"
+   ],
+   "container": "The American Statistician",
+   "year": 2016,
+   "volume": "70",
+   "issue": "2",
+   "page": "129-133",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "geman1992",
+   "doi": "10.1162/neco.1992.4.1.1",
+   "title": "Neural Networks and the Bias/Variance Dilemma",
+   "authors": [
+    "Stuart Geman",
+    "Elie Bienenstock",
+    "René Doursat"
+   ],
+   "container": "Neural Computation",
+   "year": 1992,
+   "volume": "4",
+   "issue": "1",
+   "page": "1-58",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "metropolis1949",
+   "doi": "10.1080/01621459.1949.10483310",
+   "title": "The Monte Carlo Method",
+   "authors": [
+    "Nicholas Metropolis",
+    "S. Ulam"
+   ],
+   "container": "Journal of the American Statistical Association",
+   "year": 1949,
+   "volume": "44",
+   "issue": "247",
+   "page": "335-341",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "marsaglia2000",
+   "doi": "10.1145/358407.358414",
+   "title": "A simple method for generating gamma variables",
+   "authors": [
+    "George Marsaglia",
+    "Wai Wan Tsang"
+   ],
+   "container": "ACM Transactions on Mathematical Software",
+   "year": 2000,
+   "volume": "26",
+   "issue": "3",
+   "page": "363-372",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "morris2019",
+   "doi": "10.1002/sim.8086",
+   "title": "Using simulation studies to evaluate statistical methods",
+   "authors": [
+    "Tim P. Morris",
+    "Ian R. White",
+    "Michael J. Crowther"
+   ],
+   "container": "Statistics in Medicine",
+   "year": 2019,
+   "volume": "38",
+   "issue": "11",
+   "page": "2074-2102",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "abadie2010",
+   "doi": "10.1198/jasa.2009.ap08746",
+   "title": "Synthetic Control Methods for Comparative Case Studies: Estimating the Effect of California’s Tobacco Control Program",
+   "authors": [
+    "Alberto Abadie",
+    "Alexis Diamond",
+    "Jens Hainmueller"
+   ],
+   "container": "Journal of the American Statistical Association",
+   "year": 2010,
+   "volume": "105",
+   "issue": "490",
+   "page": "493-505",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "lin2013",
+   "doi": "10.1214/12-AOAS583",
+   "title": "Agnostic notes on regression adjustments to experimental data: Reexamining Freedman’s critique",
+   "authors": [
+    "Winston Lin"
+   ],
+   "container": "The Annals of Applied Statistics",
+   "year": 2013,
+   "volume": "7",
+   "issue": "1",
+   "page": "295-318",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "schuirmann1987",
+   "doi": "10.1007/BF01068419",
+   "title": "A comparison of the Two One-Sided Tests Procedure and the Power Approach for assessing the equivalence of average bioavailability",
+   "authors": [
+    "Donald J. Schuirmann"
+   ],
+   "container": "Journal of Pharmacokinetics and Biopharmaceutics",
+   "year": 1987,
+   "volume": "15",
+   "issue": "6",
+   "page": "657-680",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "blackman2021",
+   "doi": "10.1145/3460772",
+   "title": "Scrambled Linear Pseudorandom Number Generators",
+   "authors": [
+    "David Blackman",
+    "Sebastiano Vigna"
+   ],
+   "container": "ACM Transactions on Mathematical Software",
+   "year": 2021,
+   "volume": "47",
+   "issue": "4",
+   "page": "1-32",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "jensen1906",
+   "doi": "10.1007/BF02418571",
+   "title": "Sur les fonctions convexes et les inégalités entre les valeurs moyennes",
+   "authors": [
+    "J. L. W. V. Jensen"
+   ],
+   "container": "Acta Mathematica",
+   "year": 1906,
+   "volume": "30",
+   "issue": "0",
+   "page": "175-193",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "robbins1951",
+   "doi": "10.1214/aoms/1177729586",
+   "title": "A Stochastic Approximation Method",
+   "authors": [
+    "Herbert Robbins",
+    "Sutton Monro"
+   ],
+   "container": "The Annals of Mathematical Statistics",
+   "year": 1951,
+   "volume": "22",
+   "issue": "3",
+   "page": "400-407",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "rosenbrock1960",
+   "doi": "10.1093/comjnl/3.3.175",
+   "title": "An Automatic Method for Finding the Greatest or Least Value of a Function",
+   "authors": [
+    "H. H. Rosenbrock"
+   ],
+   "container": "The Computer Journal",
+   "year": 1960,
+   "volume": "3",
+   "issue": "3",
+   "page": "175-184",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "fisher1922",
+   "doi": "10.1098/rsta.1922.0009",
+   "title": "On the mathematical foundations of theoretical statistics",
+   "authors": [
+    "R. A. Fisher"
+   ],
+   "container": "Philosophical Transactions of the Royal Society of London. Series A, Containing Papers of a Mathematical or Physical Character",
+   "year": 1922,
+   "volume": "222",
+   "issue": "594-604",
+   "page": "309-368",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "bayes1763",
+   "doi": "10.1098/rstl.1763.0053",
+   "title": "LII. An essay towards solving a problem in the doctrine of chances. By the late Rev. Mr. Bayes, F. R. S. communicated by Mr. Price, in a letter to John Canton, A. M. F. R. S",
+   "authors": [
+    "Thomas Bayes"
+   ],
+   "container": "Philosophical Transactions of the Royal Society of London",
+   "year": 1763,
+   "volume": null,
+   "issue": "53",
+   "page": "370-418",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  },
+  {
+   "key": "imbenslemieux2008",
+   "doi": "10.1016/j.jeconom.2007.05.001",
+   "title": "Regression discontinuity designs: A guide to practice",
+   "authors": [
+    "Guido W. Imbens",
+    "Thomas Lemieux"
+   ],
+   "container": "Journal of Econometrics",
+   "year": 2008,
+   "volume": "142",
+   "issue": "2",
+   "page": "615-635",
+   "type": "journal-article",
+   "checked": "2026-12-29"
+  }
+ ]
+}

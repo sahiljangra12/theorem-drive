@@ -1,0 +1,338 @@
+[
+ {
+  "id": "01-sampling-means",
+  "title": "Why averages settle down and look normal",
+  "question": "How fast does the spread of a sample mean shrink, and when does its distribution look normal?",
+  "goal": "Separate the law of large numbers from the central limit theorem.",
+  "topic": "Probability",
+  "dataset": null,
+  "packages": "numpy, pandas, matplotlib, scipy",
+  "result": {
+   "sd10": 0.316124,
+   "sd250": 0.063789,
+   "skew10": 0.657144,
+   "maxgap": 0.008591
+  },
+  "versions": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, Matplotlib 3.11.2",
+  "status": "executed",
+  "bytes": 25664,
+  "rCheck": {
+   "status": "agrees",
+   "quantities": 3,
+   "worstRelativeGap": 0.064,
+   "tolerance": 0.08,
+   "kind": "Monte Carlo"
+  },
+  "rVersion": "R version 4.6.2 (2026-10-29)"
+ },
+ {
+  "id": "02-interval-coverage",
+  "title": "Which interval for a proportion keeps its promise?",
+  "question": "How often do Wald, Wilson and Clopper–Pearson 95% intervals contain the true proportion?",
+  "goal": "Compute coverage exactly, without simulation.",
+  "topic": "Inference",
+  "dataset": null,
+  "packages": "numpy, pandas, matplotlib, scipy, statsmodels",
+  "result": {
+   "wald_mean": 0.888575,
+   "wald_min": 0.260077,
+   "wilson_mean": 0.952577,
+   "wilson_min": 0.903445,
+   "cp_min": 0.950595
+  },
+  "versions": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, Matplotlib 3.11.2",
+  "status": "executed",
+  "bytes": 91925,
+  "rCheck": {
+   "status": "agrees",
+   "quantities": 5,
+   "worstRelativeGap": 0.0,
+   "tolerance": 2e-05,
+   "kind": "numerical"
+  },
+  "rVersion": "R version 4.6.2 (2026-10-29)"
+ },
+ {
+  "id": "03-longley-regression",
+  "title": "Least squares when predictors overlap",
+  "question": "How stable are the Longley coefficients, and do two algorithms agree on them?",
+  "goal": "Diagnose collinearity and see why the algorithm matters.",
+  "topic": "Regression",
+  "dataset": "longley",
+  "packages": "numpy, pandas, matplotlib, statsmodels",
+  "result": {
+   "b_gnp": -0.035819,
+   "b_unemployed": -2.02023,
+   "r2": 0.995479,
+   "max_vif": 1788.513483,
+   "b_gnp_drop": -0.027334
+  },
+  "versions": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, Matplotlib 3.11.2",
+  "status": "executed",
+  "bytes": 54476,
+  "rCheck": {
+   "status": "agrees",
+   "quantities": 5,
+   "worstRelativeGap": 0.0,
+   "tolerance": 2e-05,
+   "kind": "numerical"
+  },
+  "rVersion": "R version 4.6.2 (2026-10-29)"
+ },
+ {
+  "id": "04-penguins-simpson",
+  "title": "A slope that changes sign",
+  "question": "Is bill depth larger or smaller for penguins with longer bills?",
+  "goal": "See how a grouping variable can reverse an association.",
+  "topic": "Regression",
+  "dataset": "penguins",
+  "packages": "numpy, pandas, matplotlib, statsmodels",
+  "result": {
+   "pooled": -0.085021,
+   "within": 0.199894,
+   "se_within": 0.017494,
+   "r2_pooled": 0.05525,
+   "r2_within": 0.768996,
+   "p_inter": 0.620151
+  },
+  "versions": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, Matplotlib 3.11.2",
+  "status": "executed",
+  "bytes": 64331,
+  "rCheck": {
+   "status": "agrees",
+   "quantities": 6,
+   "worstRelativeGap": 0.0,
+   "tolerance": 2e-05,
+   "kind": "numerical"
+  },
+  "rVersion": "R version 4.6.2 (2026-10-29)"
+ },
+ {
+  "id": "05-training-confounding",
+  "title": "Recovering a known effect from self-selected data",
+  "question": "Which adjustments recover the true training effect of 1.5?",
+  "goal": "See omitted variable bias when the truth is known.",
+  "topic": "Causal inference",
+  "dataset": "training-program",
+  "packages": "numpy, pandas, matplotlib, statsmodels",
+  "result": {
+   "raw": 5.392663,
+   "partial": 2.559165,
+   "full": 1.786055,
+   "se_full": 0.222009,
+   "ipw": 2.043149,
+   "max_weight": 16.90049
+  },
+  "versions": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, Matplotlib 3.11.2",
+  "status": "executed",
+  "bytes": 33229,
+  "rCheck": {
+   "status": "agrees",
+   "quantities": 6,
+   "worstRelativeGap": 0.0,
+   "tolerance": 2e-05,
+   "kind": "numerical"
+  },
+  "rVersion": "R version 4.6.2 (2026-10-29)"
+ },
+ {
+  "id": "06-difference-in-differences",
+  "title": "Difference-in-differences with an event study",
+  "question": "What was the effect of the 2015 policy on adopting cities?",
+  "goal": "Estimate a two-way fixed-effects model and read an event study honestly.",
+  "topic": "Causal inference",
+  "dataset": "policy-panel",
+  "packages": "numpy, pandas, matplotlib, statsmodels",
+  "result": {
+   "did": -3.393889,
+   "twfe": -3.393889,
+   "se": 0.250999,
+   "pre2010": -0.076806,
+   "post2019": -3.318611
+  },
+  "versions": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, Matplotlib 3.11.2",
+  "status": "executed",
+  "bytes": 78724,
+  "rCheck": {
+   "status": "agrees",
+   "quantities": 5,
+   "worstRelativeGap": 0.0,
+   "tolerance": 2e-05,
+   "kind": "numerical"
+  },
+  "rVersion": "R version 4.6.2 (2026-10-29)"
+ },
+ {
+  "id": "07-ridge-lasso",
+  "title": "Ridge and lasso with correlated predictors",
+  "question": "How do two penalties treat a group of nearly identical predictors?",
+  "goal": "Tune a penalty with scaling inside each fold.",
+  "topic": "Machine learning",
+  "dataset": "correlated-predictors",
+  "packages": "numpy, pandas, matplotlib, scikit-learn",
+  "result": {
+   "lambda_ridge": 0.040183,
+   "lambda_lasso": 0.085074,
+   "cv_ridge": 0.996177,
+   "cv_lasso": 0.92635,
+   "nonzero_lasso": 6,
+   "ridge_x1": 0.892136,
+   "ridge_x2": 0.261709,
+   "lasso_x1": 1.004361
+  },
+  "versions": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, Matplotlib 3.11.2",
+  "status": "executed",
+  "bytes": 40875,
+  "rCheck": {
+   "status": "agrees",
+   "quantities": 8,
+   "worstRelativeGap": 0.0,
+   "tolerance": 2e-05,
+   "kind": "numerical"
+  },
+  "rVersion": "R version 4.6.2 (2026-10-29)"
+ },
+ {
+  "id": "08-bayes-quality",
+  "title": "Updating beliefs about a production mean",
+  "question": "How sure can we be that recent parts exceed 10.03 mm, and how much does the prior matter?",
+  "goal": "Use a conjugate normal model and test prior sensitivity.",
+  "topic": "Bayesian statistics",
+  "dataset": "quality-control",
+  "packages": "numpy, pandas, matplotlib, scipy",
+  "result": {
+   "firm_mean": 10.011302,
+   "firm_p": 2.1e-05,
+   "moderate_mean": 10.051665,
+   "moderate_p": 0.98679,
+   "vague_mean": 10.067802,
+   "vague_p": 0.999639
+  },
+  "versions": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, Matplotlib 3.11.2",
+  "status": "executed",
+  "bytes": 103069,
+  "rCheck": {
+   "status": "agrees",
+   "quantities": 6,
+   "worstRelativeGap": 0.0,
+   "tolerance": 2e-05,
+   "kind": "numerical"
+  },
+  "rVersion": "R version 4.6.2 (2026-10-29)"
+ },
+ {
+  "id": "09-tutoring-trial",
+  "title": "What covariate adjustment buys in a randomised trial",
+  "question": "How much precision does adjusting for the pretest add?",
+  "goal": "Compare a difference in means with an adjusted estimate, and check by randomisation inference.",
+  "topic": "Experimental design",
+  "dataset": "tutoring-trial",
+  "packages": "numpy, pandas, matplotlib, statsmodels",
+  "result": {
+   "raw": 5.7715,
+   "se_raw": 1.119055,
+   "adj": 4.17718,
+   "se_adj": 0.748132,
+   "variance_ratio": 2.237413,
+   "p_randomisation": 0.0002
+  },
+  "versions": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, Matplotlib 3.11.2",
+  "status": "executed",
+  "bytes": 68556,
+  "rCheck": {
+   "status": "agrees",
+   "quantities": 5,
+   "worstRelativeGap": 0.0,
+   "tolerance": 2e-05,
+   "kind": "numerical"
+  },
+  "rVersion": "R version 4.6.2 (2026-10-29)"
+ },
+ {
+  "id": "10-energy-panel",
+  "title": "Energy and income: between countries and within them",
+  "question": "Is the energy–income relationship the same across countries as it is within a country over time?",
+  "goal": "Contrast pooled and two-way fixed-effects elasticities with clustered errors.",
+  "topic": "Econometrics",
+  "dataset": "energy-emissions",
+  "packages": "numpy, pandas, matplotlib, statsmodels",
+  "result": {
+   "countries": 162,
+   "pooled": 1.286718,
+   "se_pooled": 0.033877,
+   "fe": 0.59878,
+   "se_fe": 0.081938,
+   "se_naive": 0.020252,
+   "long_diff": 0.524838
+  },
+  "versions": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, Matplotlib 3.11.2",
+  "status": "executed",
+  "bytes": 42141,
+  "rCheck": {
+   "status": "agrees",
+   "quantities": 7,
+   "worstRelativeGap": 0.0,
+   "tolerance": 2e-05,
+   "kind": "numerical"
+  },
+  "rVersion": "R version 4.6.2 (2026-10-29)"
+ },
+ {
+  "id": "11-sql-gdp",
+  "title": "Asking questions with SQL, and counting what is missing",
+  "question": "Which economies have gaps in reported GDP, and how did median GDP per person change?",
+  "goal": "Use SQL aggregation and window functions without hiding missing values.",
+  "topic": "Data work",
+  "dataset": "gdp-population",
+  "packages": "pandas, matplotlib, sqlite3 (standard library)",
+  "result": {
+   "missing": 213,
+   "economies_with_gaps": 20,
+   "median1990": 1590.494362,
+   "median2023": 7827.294411,
+   "n1990": 190,
+   "n2023": 199
+  },
+  "versions": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, Matplotlib 3.11.2",
+  "status": "executed",
+  "bytes": 49626,
+  "rCheck": {
+   "status": "agrees",
+   "quantities": 6,
+   "worstRelativeGap": 0.0,
+   "tolerance": 2e-05,
+   "kind": "numerical"
+  },
+  "rVersion": "R version 4.6.2 (2026-10-29)"
+ },
+ {
+  "id": "12-regression-discontinuity",
+  "title": "A cutoff as a natural experiment",
+  "question": "What is the effect of the scholarship for applicants at the 60-point cutoff?",
+  "goal": "Fit local linear regressions and show how the answer depends on bandwidth.",
+  "topic": "Causal inference",
+  "dataset": "scholarship-cutoff",
+  "packages": "numpy, pandas, matplotlib",
+  "result": {
+   "h10": 0.386986,
+   "se10": 0.110898,
+   "h20": 0.324365,
+   "se20": 0.075451,
+   "h40": 0.264888,
+   "se40": 0.054559,
+   "below": 38,
+   "above": 39
+  },
+  "versions": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1, statsmodels 0.15.0, scikit-learn 1.9.1, Matplotlib 3.11.2",
+  "status": "executed",
+  "bytes": 57027,
+  "rCheck": {
+   "status": "agrees",
+   "quantities": 8,
+   "worstRelativeGap": 0.0,
+   "tolerance": 2e-05,
+   "kind": "numerical"
+  },
+  "rVersion": "R version 4.6.2 (2026-10-29)"
+ }
+]
