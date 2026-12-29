@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import { theorems, concepts } from '../lib/content'; import { md } from '../lib/render'; import { url } from '../lib/site'; const T = theorems.filter((t) => t.meta.proof === 'complete'); const p = (x: any, k: string) => x.sec.find((s: any) => s.title === k).body;
+---
+<Base title="Derivations" description="Step-by-step derivations you can open one at a time."><Head title="Derivations" text={`${T.length} complete proofs and ${concepts.length} shorter derivations. Open one to follow it line by line.`} />
+<div class="narrow"><h2 style="margin:10px 0 14px">Theorems</h2>{T.map((t) => <details><summary>{t.meta.title}</summary><div class="prose"><Fragment set:html={md(p(t, 'Statement')) + md('### Proof\n' + p(t, 'Proof'))} /><p><a href={url(`/theorem/${t.id}/`)}>Assumptions, example and counterexample</a></p></div></details>)}
+<h2 style="margin:44px 0 14px">Concepts</h2>{concepts.map((c) => <details><summary>{c.meta.title}</summary><div class="prose"><Fragment set:html={md(p(c, 'Derivation'))} /><p><a href={url(`/mathematics/${c.id}/`)}>Full concept page</a></p></div></details>)}</div></Base>

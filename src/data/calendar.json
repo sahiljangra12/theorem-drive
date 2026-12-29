@@ -1,0 +1,98 @@
+[
+ {
+  "month": "January",
+  "topic": "Bias and variance in predictive modeling",
+  "question": "How does sample size influence the relationship between model complexity and generalization error?",
+  "exp": "bias-variance",
+  "plan": "Polynomial and nearest-neighbour models on known curves; sample sizes 20 to 2,000; error split into bias, variance and noise.",
+  "status": "Planned"
+ },
+ {
+  "month": "February",
+  "topic": "Confidence interval coverage",
+  "question": "How do selected confidence interval methods perform under different sample sizes and distributional assumptions?",
+  "exp": "interval-coverage",
+  "plan": "Exact coverage for proportions; simulated coverage for means under normal, skewed and heavy-tailed data.",
+  "status": "Planned"
+ },
+ {
+  "month": "March",
+  "topic": "Missing data",
+  "question": "How sensitive are regression estimates to different documented missing-data mechanisms?",
+  "exp": null,
+  "plan": "Outcomes removed completely at random, depending on predictors, or depending on the outcome; complete-case, imputation and weighting compared.",
+  "status": "Planned"
+ },
+ {
+  "month": "April",
+  "topic": "Omitted variable bias",
+  "question": "How does correlation with an omitted confounder affect the magnitude and direction of estimated associations?",
+  "exp": "omitted-variable",
+  "plan": "Vary the strength and sign of both confounder links; compare simulated bias with the formula.",
+  "status": "Planned"
+ },
+ {
+  "month": "May",
+  "topic": "Regularization",
+  "question": "How do ridge and lasso estimators behave as predictor correlation and sample size change?",
+  "exp": "lasso-path",
+  "plan": "Correlation 0 to 0.98 and three sample sizes; estimation error, prediction error and stability of the selected set.",
+  "status": "Planned"
+ },
+ {
+  "month": "June",
+  "topic": "Statistical power",
+  "question": "How do effect size, noise and sample allocation influence statistical power?",
+  "exp": "power-curve",
+  "plan": "Exact power from the noncentral t law, checked by simulation, across effect, noise and allocation.",
+  "status": "Planned"
+ },
+ {
+  "month": "July",
+  "topic": "Causal inference",
+  "question": "How sensitive are difference-in-differences estimates to violations of parallel trends?",
+  "exp": "parallel-trends",
+  "plan": "Drifts of known size; bias, coverage and the power of pre-trend tests.",
+  "status": "Planned"
+ },
+ {
+  "month": "August",
+  "topic": "Historical economic research",
+  "question": "How do model specification choices affect selected public economic relationships?",
+  "exp": null,
+  "plan": "One public dataset and a list of reasonable specifications fixed in advance; report the full spread of estimates.",
+  "status": "Planned"
+ },
+ {
+  "month": "September",
+  "topic": "Model evaluation",
+  "question": "How much can inappropriate preprocessing influence estimated out-of-sample performance?",
+  "exp": "evaluation-leakage",
+  "plan": "Scaling, imputation and feature selection done inside or outside folds, on data with and without signal.",
+  "status": "Planned"
+ },
+ {
+  "month": "October",
+  "topic": "Bayesian inference",
+  "question": "How does prior selection affect posterior uncertainty in small-sample educational examples?",
+  "exp": "bayesian-updating",
+  "plan": "Conjugate examples with small samples and a set of priors fixed in advance.",
+  "status": "Planned"
+ },
+ {
+  "month": "November",
+  "topic": "Scientific reproducibility",
+  "question": "How consistently can selected established statistical results be reproduced across independent software implementations?",
+  "exp": null,
+  "plan": "Certified and textbook results recomputed in Python, R and our own engine; agreement in digits.",
+  "status": "Planned"
+ },
+ {
+  "month": "December",
+  "topic": "TheoremDrive annual research review",
+  "question": "What did we complete, reproduce, fail to resolve or correct in 2027, and what comes next?",
+  "exp": null,
+  "plan": "Completed work, inconclusive findings, corrections, open questions and priorities for 2028.",
+  "status": "Planned"
+ }
+]

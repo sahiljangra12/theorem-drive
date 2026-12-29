@@ -1,0 +1,4 @@
+---
+import { ref, cite } from '../lib/render'; const { keys = [], title = 'References' } = Astro.props as { keys: string[]; title?: string }; const k = keys.filter(Boolean);
+---
+{k.length > 0 ? <section><h2>{title}</h2><ol class="refs">{k.map((x) => <li set:html={cite(ref(x))} />)}</ol></section> : <section><h2>{title}</h2><p class="refs" style="padding:0">Standard textbook material with an original explanation. No specific source is quoted.</p></section>}

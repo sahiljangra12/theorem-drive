@@ -1,0 +1,4 @@
+---
+import { url } from '../lib/site'; const { title, text, crumbs = [] } = Astro.props as { title: string; text?: string; crumbs?: [string, string][] };
+---
+<div class="page-head wrap">{crumbs.length > 0 && <nav class="crumb" aria-label="Breadcrumb">{crumbs.map(([n, h], i) => <Fragment>{i > 0 && ' / '}<a href={url(h)}>{n}</a></Fragment>)}</nav>}<h1>{title}</h1>{text && <p>{text}</p>}<slot /></div>

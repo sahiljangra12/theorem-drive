@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import Exp from '../../components/Exp.astro'; import { experiments, concepts, theorems, labs } from '../../lib/content'; import { url } from '../../lib/site';
+export function getStaticPaths() { return experiments.map((e, i) => ({ params: { id: e.id }, props: { e, next: experiments[(i + 1) % experiments.length] } })); }
+const { e, next } = Astro.props; const rel = [...concepts.filter((c) => c.meta.exp === e.id).map((c) => [c.meta.title, `/mathematics/${c.id}/`, 'Concept']), ...theorems.filter((c) => c.meta.exp === e.id).map((c) => [c.meta.title, `/theorem/${c.id}/`, 'Theorem']), ...labs.filter((l) => l.parts.some((p) => p.exps?.includes(e.id))).map((l) => [l.title, `/lab/${l.id}/`, 'Laboratory'])];
+---
+<Base title={`${e.title}: experiment`} description={`${e.question} ${e.explain.slice(0, 110)}…`}><Head title={e.title} text={e.question} crumbs={[['Experiments', '/experiments/']]} /><section class="wrap"><Exp id={e.id} compact /><div class="rows">{rel.map(([a, b, c]) => <a class="row" href={url(b)}><h2 style="font-size:1.1rem">{a}</h2><span class="meta">{c}</span></a>)}<a class="row" href={url(`/experiment/${next.id}/`)}><h2 style="font-size:1.1rem">{next.title}</h2><span class="meta">Next experiment</span></a></div></section></Base>

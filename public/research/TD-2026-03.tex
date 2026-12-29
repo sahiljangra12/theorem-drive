@@ -1,0 +1,321 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{microtype}\usepackage{booktabs}\usepackage{etoolbox}\usepackage{needspace}\AtBeginEnvironment{longtable}{\needspace{15\baselineskip}\small}\usepackage{titlesec}\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}\setlength{\emergencystretch}{3em}\usepackage{fvextra}\usepackage{newunicodechar}\newunicodechar{−}{\ensuremath{-}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{α}{\ensuremath{\alpha}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={How many digits survive polynomial least squares? A demonstration with exact answers},
+  pdfauthor={TheoremDrive, Sahil Lab},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{How many digits survive polynomial least squares? A demonstration
+with exact answers}
+\author{TheoremDrive, Sahil Lab}
+\date{Working paper TD-2026-03, version 1.0, 29 December 2026. Not peer
+reviewed.}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We fit polynomials of degree 1 to 12 with four least-squares algorithms
+and compare the coefficients with exact rational arithmetic. Explicit
+inversion of the normal equations falls below three correct digits at
+degree 6, Cholesky at 7, QR and SVD at 10. A pre-set measure of
+fitted-value accuracy proved uninformative, and we say why. An
+exploratory measure suggests that QR keeps predictions accurate after
+its coefficients are lost.
+\end{abstract}
+
+\hypertarget{plain-language-summary}{%
+\section{Plain-language summary}\label{plain-language-summary}}
+
+A computer stores about 16 digits of each number. We fitted the same
+curves with several standard methods and counted how many digits of the
+answer were right, using exact fractions as the reference. The textbook
+formula, inverting a matrix, became unusable at a polynomial of degree
+6. QR, the method used by most statistics software, held out until
+degree 10. Even then its \emph{predictions} stayed accurate; only the
+coefficients were lost.
+
+\hypertarget{research-question}{%
+\section{Research question}\label{research-question}}
+
+How many correct digits do common least-squares algorithms return as the
+polynomial degree rises?
+
+\hypertarget{motivation}{%
+\section{Motivation}\label{motivation}}
+
+Textbooks write \(\hat\beta=(X^\top X)^{-1}X^\top y\). Copied directly
+into code, that formula can return numbers that look reasonable and are
+wrong.
+
+\hypertarget{literature-review}{%
+\section{Literature review}\label{literature-review}}
+
+Longley (1) compared regression programs on one hard dataset and found
+serious errors. Numerical analysis explains the pattern: forming
+\(X^\top X\) squares the condition number. We illustrate that known
+result with exact answers and make no claim of novelty.
+
+\hypertarget{definitions-and-theoretical-foundation}{%
+\section{Definitions and theoretical
+foundation}\label{definitions-and-theoretical-foundation}}
+
+The condition number \(\kappa(X)\) measures how strongly relative errors
+can be amplified. Methods that work on \(X\) lose roughly
+\(\log_{10}\kappa(X)\) digits, and somewhat more when residuals are
+large. Methods that work on \(X^\top X\) lose about
+\(2\log_{10}\kappa(X)\), because \(\kappa(X^\top X)=\kappa(X)^2\).
+
+The number of correct digits is
+\(\mathrm{LRE}=-\log_{10}\frac{|\hat\beta-\beta^*|}{|\beta^*|}\), where
+\(\beta^*\) is the exact solution. We report the worst coefficient.
+
+\hypertarget{assumptions}{%
+\section{Assumptions}\label{assumptions}}
+
+IEEE double precision. The reference is exact for the double-precision
+data actually used.
+
+\hypertarget{methodology}{%
+\section{Methodology}\label{methodology}}
+
+The protocol was committed before the confirmatory run
+(\href{https://github.com/sahiljangra12/theorem-drive/blob/main/research/protocols/TD-2026-03.md}{protocol}).
+\(x=0,1,\dots,20\) and \(y=\sum_{k=0}^px^k\), so every true coefficient
+is 1. Degrees 1 to 12. A method is called unusable once its worst
+coefficient has fewer than 3 correct digits.
+
+\hypertarget{data-sources}{%
+\section{Data sources}\label{data-sources}}
+
+Constructed numbers. The study has no random component.
+
+\hypertarget{results}{%
+\section{Results}\label{results}}
+
+\begin{longtable}[]{@{}llllll@{}}
+\toprule\noalign{}
+Degree & \(\kappa(X)\) & Explicit inverse & Cholesky & QR & SVD \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \(2 \times 10^{1}\) & 13.9 & 14.2 & 14.6 & 14.4 \\
+2 & \(5 \times 10^{2}\) & 11.9 & 13.6 & 13.1 & 12.4 \\
+3 & \(1 \times 10^{4}\) & 8.9 & 10.7 & 11.9 & 11.7 \\
+4 & \(3 \times 10^{5}\) & 6.1 & 9.6 & 11.1 & 11.2 \\
+5 & \(6 \times 10^{6}\) & 3.9 & 6.9 & 9.6 & 9.8 \\
+6 & \(2 \times 10^{8}\) & 1.4 & 5.0 & 8.1 & 7.9 \\
+7 & \(5 \times 10^{9}\) & 0.0 & 2.1 & 6.5 & 6.9 \\
+8 & \(1 \times 10^{11}\) & 0.0 & 0.3 & 5.5 & 5.5 \\
+9 & \(4 \times 10^{12}\) & 0.0 & 0.0 & 3.6 & 4.1 \\
+10 & \(1 \times 10^{14}\) & 0.0 & 0.0 & 2.3 & 2.8 \\
+11 & \(5 \times 10^{15}\) & 0.0 & 0.0 & 1.2 & 1.4 \\
+12 & \(1 \times 10^{17}\) & 0.0 & 0.0 & 0.0 & 0.7 \\
+\end{longtable}
+
+First unusable degree: explicit inverse 6, Cholesky 7, QR 10, SVD 10.
+
+\begin{figure}
+\centering
+\includegraphics{fig3.pdf}
+\caption{Correct digits in the worst coefficient. The dashed line marks
+three digits.}
+\end{figure}
+
+\hypertarget{uncertainty}{%
+\section{Uncertainty}\label{uncertainty}}
+
+There is no sampling error. The last one or two digits can differ
+between processors and linear algebra libraries. Versions: Python
+3.13.18, NumPy 2.5.3, SciPy 1.18.1, x86\_64.
+
+\hypertarget{robustness-checks}{%
+\section{Robustness checks}\label{robustness-checks}}
+
+Our own pivoted Householder QR, written in TypeScript, showed the same
+decline: 5.1 digits at degree 8 and 0.6 at degree 11, against 5.5 and
+1.2 for LAPACK.
+
+\hypertarget{sensitivity-analysis}{%
+\section{Sensitivity analysis}\label{sensitivity-analysis}}
+
+\textbf{A pre-set measure that did not work.} The protocol also scored
+\emph{relative} error of each fitted value. That measure turned out to
+be uninformative. At \(x=0\) the fitted value is 1, while at \(x=20\) it
+can exceed \(10^{15}\), so tiny absolute errors look huge at \(x=0\) for
+every method. By that measure QR in a Legendre basis looked no better
+than QR on raw powers. We report this and do not drop it.
+
+\textbf{Exploratory, chosen after seeing the results.} We then divided
+the largest fitted-value error by the largest fitted value. At degree 12
+this was \(1 \times 10^{-16}\) for QR, \(2 \times 10^{-16}\) for the
+Legendre basis, \(2 \times 10^{-9}\) for Cholesky and
+\(2 \times 10^{0}\) for the explicit inverse. QR kept its predictions at
+machine precision although its coefficients had no correct digits left.
+Because this measure was chosen afterwards, treat it as a lead and not
+as a confirmed finding.
+
+\hypertarget{alternative-explanations}{%
+\section{Alternative explanations}\label{alternative-explanations}}
+
+Part of the loss comes from the problem and not from the algorithm. At
+degree 12 the condition number of \(X\) is about \(1 \times 10^{17}\),
+so no double-precision method can deliver accurate coefficients of raw
+powers.
+
+\hypertarget{limitations}{%
+\section{Limitations}\label{limitations}}
+
+\begin{itemize}
+\tightlist
+\item
+  One set of \(x\) values and noise-free responses. With noise,
+  statistical error usually dominates long before degree 10.
+\item
+  One machine and one linear algebra library.
+\end{itemize}
+
+\hypertarget{conclusion}{%
+\section{Conclusion}\label{conclusion}}
+
+Do not invert \(X^\top X\) to fit a regression. Use QR or SVD. When
+coefficients of a high-degree polynomial matter, change the basis; when
+only predictions matter, a stable algorithm on raw powers did well here.
+
+\hypertarget{code-availability}{%
+\section{Code availability}\label{code-availability}}
+
+\begin{itemize}
+\tightlist
+\item
+  Simulation code:
+  \href{https://github.com/sahiljangra12/theorem-drive/blob/main/scripts/simulate/td_2026_03.py}{\texttt{scripts/simulate/td\_2026\_03.py}}
+\item
+  Independent check:
+  \href{https://github.com/sahiljangra12/theorem-drive/blob/main/scripts/reproduce/crosscheck.test.ts}{\texttt{scripts/reproduce/crosscheck.test.ts}}
+\end{itemize}
+
+\hypertarget{data-availability}{%
+\section{Data availability}\label{data-availability}}
+
+Complete results:
+\href{https://github.com/sahiljangra12/theorem-drive/blob/main/research/results/TD-2026-03.json}{\texttt{research/results/TD-2026-03.json}}.
+
+\hypertarget{ai-usage-disclosure}{%
+\section{AI usage disclosure}\label{ai-usage-disclosure}}
+
+This paper was drafted, coded and checked with the help of an AI system
+under the direction of Sahil Lab. Automated checks compared the results
+with a second implementation. No human reviewer has yet confirmed the
+paper. It has not been peer reviewed.
+
+\hypertarget{version-history}{%
+\section{Version history}\label{version-history}}
+
+\begin{itemize}
+\tightlist
+\item
+  Version 1.0, 2026-12-29: first release.
+\end{itemize}
+
+\hypertarget{correction-pathway}{%
+\section{Correction pathway}\label{correction-pathway}}
+
+Report an error through the
+\href{https://github.com/sahiljangra12/theorem-drive/issues}{issue
+tracker}. Confirmed corrections are listed in the public
+\href{https://sahillab.com/theorem-drive/corrections/}{correction
+registry}.
+
+\hypertarget{references}{%
+\section{References}\label{references}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  James W. Longley (1967). An Appraisal of Least Squares Programs for
+  the Electronic Computer from the Point of View of the User.
+  \emph{Journal of the American Statistical Association}, 62(319),
+  819-841. \url{https://doi.org/10.1080/01621459.1967.10500896}
+\end{enumerate}
+
+\end{document}

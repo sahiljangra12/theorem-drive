@@ -1,0 +1,20 @@
+name: Archive release
+# On a version tag: keep the built site as a release file, so any version can be restored.
+on:
+  push: { tags: ['v*'] }
+permissions: { contents: read }
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm test && npm run build && npm run verify:links
+      - run: tar -czf "theorem-drive-$GITHUB_REF_NAME-site.tar.gz" dist && sha256sum theorem-drive-*.tar.gz > SHA256SUMS
+      - run: gh release create "$GITHUB_REF_NAME" theorem-drive-*.tar.gz SHA256SUMS --verify-tag --title "TheoremDrive $GITHUB_REF_NAME" --notes "Built site and checksums. See CHANGELOG.md."
+        env: { GH_TOKEN: '${{ github.token }}' }

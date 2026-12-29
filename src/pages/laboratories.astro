@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import { labs } from '../lib/content'; import { url } from '../lib/site';
+---
+<Base title="Laboratories" description="Eleven interactive laboratories for mathematics, statistics and causal inference."><Head title="Laboratories" text="Everything runs on your device. Nothing you type is sent anywhere." /><section class="wrap"><div class="grid wide" style="margin-top:0">{labs.map((l) => <a class="card" href={url(`/lab/${l.id}/`)}><h2 style="font-size:1.2rem">{l.title}</h2><p>{l.blurb}</p></a>)}</div></section></Base>

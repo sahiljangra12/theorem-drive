@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import { md } from '../lib/render'; import { REPO } from '../lib/site'; import py from '../../validation/fixtures/python.json'; import r from '../../validation/fixtures/r.json'; const p = (py as any).meta, R = (r as any).meta;
+const T = `## Five checks before anything is published
+
+1. **Mathematics.** Definitions, assumptions, quantifiers, dimensions, edge cases and each logical step.
+2. **Computation.** Results are recomputed with a separate implementation.
+3. **Counterexamples.** We look for cases where the claim fails: small samples, constant variables, singular matrices, extreme values, missing data.
+4. **Method.** Would a sceptical statistician accept the design? Is every assumption stated?
+5. **Release.** We hold back anything with an open logical gap, an unverified citation or numbers that disagree.
+
+These checks are carried out by automated tests and AI. They are not independent peer review, and no outside expert has reviewed the site.
+
+## What each status means
+
+| Label | Meaning |
+|---|---|
+| Implemented | The code exists. |
+| Tested | Automated tests ran and passed. |
+| Numerically verified | Output matches an independent program within a stated tolerance. |
+| Mathematically verified | Each step of the argument was checked. |
+| Formally verified | A proof assistant accepted the proof. |
+| Computationally reproduced | A second implementation gave the same result. |
+| Human review required | No qualified person has confirmed it yet. |
+
+One label never implies another.
+
+## Reference software
+
+The engine is written in TypeScript. We compare it with SciPy ${p.scipy}, statsmodels ${p.statsmodels}, scikit-learn ${p.sklearn} and NumPy ${p.numpy} on Python ${p.python}, and with ${R.R}. The reference scripts do not import any of our code.
+
+| Quantity | Relative tolerance |
+|---|---|
+| Densities and distribution functions | $10^{-9}$ |
+| Upper tails | $10^{-8}$ |
+| Quantiles | $10^{-7}$ |
+| Test statistics, p-values and intervals | $10^{-7}$ to $10^{-8}$ |
+| Regression coefficients and errors | $10^{-8}$ |
+| Power (noncentral $t$) | $10^{-6}$ |
+| Eigenvalues and singular values | $10^{-12}$ |
+
+## Numerical methods
+
+- **Least squares**: Householder QR with column pivoting. Columns below $10^{-9}$ of the largest pivot are reported as not estimable.
+- **Eigenvalues and singular values**: Jacobi rotations.
+- **Generalised linear models**: iteratively reweighted least squares, with a check for separated classes.
+- **Lasso and elastic net**: coordinate descent on standardised predictors.
+- **Integrals**: adaptive Simpson's rule with an error estimate.
+- **Random numbers**: xoshiro128** seeded through splitmix32. Uniform values have 53-bit resolution.
+
+## Rules for research
+
+- The protocol, including the decision rule, comes before the main run.
+- Results that go against expectations are published too.
+- Anything added after seeing the results is called exploratory.
+- A simulation is never presented as a proof, or a correlation as a cause.
+- We do not recruit participants or run experiments on people.
+
+## Privacy
+
+There are no accounts, cookies or analytics. The theme, a causal graph and a draft protocol can be saved in your browser's local storage. They stay on your device, and each tool has a button to delete them.`;
+---
+<Base title="Methods and standards" description="How TheoremDrive checks its mathematics, statistics, simulations and citations."><Head title="Methods and standards" text="How we check things, what the labels mean and where the limits are." /><div class="narrow prose"><Fragment set:html={md(T)} /><p><a href={`${REPO}/tree/main/validation`}>See the reference scripts and test files</a>.</p><p style="font-family:var(--sans)"><button type="button" class="btn" id="wipe">Delete everything saved by this site</button> <span id="wd" role="status"></span></p></div>
+<script>import { store } from '../lib/ui'; document.getElementById('wipe')!.onclick = () => { store.clear(); document.getElementById('wd')!.textContent = 'Deleted.'; };</script></Base>

@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-29",
+ "axePages": 185,
+ "axeViolations": 4,
+ "layoutChecks": 1019,
+ "overflow": 70,
+ "errors": 0,
+ "groupsPassed": 11,
+ "groupsFailed": 0,
+ "browser": "Chromium"
+}

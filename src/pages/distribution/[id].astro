@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import { distributions } from '../../lib/content'; import { tex } from '../../lib/render'; import { room } from '../../lib/site';
+export function getStaticPaths() { return distributions.map((d) => ({ params: { id: d.id }, props: { d } })); }
+const { d } = Astro.props; const disc = d.kind === 'discrete';
+---
+<Base title={`${d.name} distribution`} description={`${d.name} distribution: definition, parameters, mean, variance, quantiles and an interactive calculator.`} type="article"><Head title={`${d.name} distribution`} text={d.uses} crumbs={[['Laboratories', '/laboratories/'], ['Distribution explorer', '/lab/distributions/']]} />
+<section class="wrap"><div data-tool="distributions" data-dist={d.id} style={room("dist")}><p class="status">Loading the calculator. It needs JavaScript.</p></div></section>
+<div class="narrow prose"><h2>Definition</h2><div class="tex-scroll" tabindex="0" set:html={tex(d.tex, true)} /><p>{disc ? 'This is a probability mass function: its values are probabilities and add to 1.' : 'This is a density. Its area over an interval is a probability; its height is not.'}</p>
+<div class="scroll" tabindex="0"><table><tbody><tr><th scope="row">Support</th><td set:html={tex(d.support)} /></tr>{d.params.map((p) => <tr><th scope="row">{p.label}</th><td set:html={tex(p.tex)} /></tr>)}<tr><th scope="row">Mean</th><td set:html={tex(d.meanTex)} /></tr><tr><th scope="row">Variance</th><td set:html={tex(d.varTex)} /></tr><tr><th scope="row">SciPy</th><td><code>{d.scipy}</code></td></tr></tbody></table></div>
+<h2>Cumulative probability and quantiles</h2><p>The distribution function is <Fragment set:html={tex('F(x)=P(X\\le x)')} />. The quantile at <Fragment set:html={tex('u')} /> is the smallest <Fragment set:html={tex('x')} /> with <Fragment set:html={tex('F(x)\\ge u')} />{disc && '. For a discrete law it is always one of the possible values'}.</p>
+<h2>Shape</h2><p>{d.shape}</p>{d.convention && <Fragment><h2>Parameter conventions</h2><p>{d.convention}</p></Fragment>}<h2>Assumptions</h2><p>{d.assumptions}</p><h2>Limitations</h2><p>{d.limits}</p></div></Base>

@@ -26,7 +26,8 @@ for p in range(1, 13):
     except np.linalg.LinAlgError: B["cholesky"] = None
     q, r = np.linalg.qr(X); B["qr"] = sl.solve_triangular(r, q.T@y); B["svd"] = np.linalg.lstsq(X, y, rcond=np.finfo(float).eps)[0]
     fit = {k: (None if v is None else X@v) for k, v in B.items()}; Lg = np.polynomial.legendre.legvander((x-10)/10, p); ql, rl = np.linalg.qr(Lg); fit["legendre"] = Lg@sl.solve_triangular(rl, ql.T@y)
-    rows.append(dict(degree=p, cond=float(np.linalg.cond(X)), condLegendre=float(np.linalg.cond(Lg)), coef={k: lre(v, ex) for k, v in B.items()}, fit={k: lre(v, fx) for k, v in fit.items()}))
+    m = max(abs(float(v)) for v in fx); expl = {k: (None if v is None else float(max(abs(Q(float(e))-t) for e, t in zip(v, fx)))/m) for k, v in fit.items()}  # exploratory, added after the confirmatory run
+    rows.append(dict(exploratoryFitErrorOverMax=expl, degree=p, cond=float(np.linalg.cond(X)), condLegendre=float(np.linalg.cond(Lg)), coef={k: lre(v, ex) for k, v in B.items()}, fit={k: lre(v, fx) for k, v in fit.items()}))
 first = {k: next((r["degree"] for r in rows if r["coef"][k] is None or r["coef"][k] < 3), None) for k in ("inverse","cholesky","qr","svd")}
 res = dict(id="TD-2026-03", env=dict(python=platform.python_version(), numpy=np.__version__, scipy=scipy.__version__, machine=platform.machine()), firstUnusableDegree=first, rows=rows)
 (ROOT/"research/results/TD-2026-03.json").write_text(json.dumps(res, indent=1)); print(first)

@@ -4,9 +4,9 @@
   {
    "key": "welch1947",
    "doi": "10.1093/biomet/34.1-2.28",
-   "title": "THE GENERALIZATION OF ‘STUDENT'S’ PROBLEM WHEN SEVERAL DIFFERENT POPULATION VARLANCES ARE INVOLVED",
+   "title": "The generalization of ‘Student's’ problem when several different population variances are involved",
    "authors": [
-    "B. L. WELCH"
+    "B. L. Welch"
    ],
    "container": "Biometrika",
    "year": 1947,
@@ -82,10 +82,10 @@
   {
    "key": "clopper1934",
    "doi": "10.1093/biomet/26.4.404",
-   "title": "THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL",
+   "title": "The use of confidence or fiducial limits illustrated in the case of the binomial",
    "authors": [
-    "C. J. CLOPPER",
-    "E. S. PEARSON"
+    "C. J. Clopper",
+    "E. S. Pearson"
    ],
    "container": "Biometrika",
    "year": 1934,
@@ -223,8 +223,8 @@
    "doi": "10.1093/biomet/70.1.41",
    "title": "The central role of the propensity score in observational studies for causal effects",
    "authors": [
-    "PAUL R. ROSENBAUM",
-    "DONALD B. RUBIN"
+    "Paul R. Rosenbaum",
+    "Donald B. Rubin"
    ],
    "container": "Biometrika",
    "year": 1983,
@@ -239,7 +239,7 @@
    "doi": "10.1093/biomet/82.4.669",
    "title": "Causal diagrams for empirical research",
    "authors": [
-    "JUDEA PEARL"
+    "Judea Pearl"
    ],
    "container": "Biometrika",
    "year": 1995,
@@ -520,7 +520,7 @@
   {
    "key": "pearson1901",
    "doi": "10.1080/14786440109462720",
-   "title": "LIII.\n                    On lines and planes of closest fit to systems of points in space",
+   "title": "LIII. On lines and planes of closest fit to systems of points in space",
    "authors": [
     "Karl Pearson"
    ],
@@ -584,7 +584,7 @@
    "doi": "10.1093/biomet/63.3.581",
    "title": "Inference and missing data",
    "authors": [
-    "DONALD B. RUBIN"
+    "Donald B. Rubin"
    ],
    "container": "Biometrika",
    "year": 1976,
@@ -597,7 +597,7 @@
   {
    "key": "wasserstein2016",
    "doi": "10.1080/00031305.2016.1154108",
-   "title": "The ASA Statement on\n                    p\n                    -Values: Context, Process, and Purpose",
+   "title": "The ASA Statement on p-Values: Context, Process, and Purpose",
    "authors": [
     "Ronald L. Wasserstein",
     "Nicole A. Lazar"

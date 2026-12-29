@@ -1,0 +1,4 @@
+---
+import Base from '../../layouts/Base.astro'; import Head from '../../components/Head.astro'; import { notebooks } from '../../lib/content'; import { url } from '../../lib/site';
+---
+<Base title="Notebooks" description="Executed Python notebooks with matching R scripts, datasets and expected output."><Head title="Notebooks" text="Each notebook was run from top to bottom in a fresh session. A separate R script then reproduced its key results." /><section class="wrap"><div class="rows">{notebooks.map((n) => <a class="row" href={url(`/notebooks/${n.id}/`)}><h2 style="font-size:1.15rem">{n.title}</h2><p>{n.question}</p><span class="meta">{n.topic}. {n.rCheck?.status === 'agrees' ? 'Python and R agree' : 'Python only'}</span></a>)}</div><p class="status" style="margin-top:18px">Stata, SPSS and Excel need their own licenses. We show example commands on the <a href={url('/regression/')}>regression page</a> and mark them as not executed.</p></section></Base>

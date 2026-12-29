@@ -1,0 +1,8 @@
+name: Report an error
+description: A mistake in a definition, proof, number, chart, citation or tool
+title: 'Correction: '
+labels: [correction]
+body:
+  - { type: input, id: page, attributes: { label: Page address }, validations: { required: true } }
+  - { type: textarea, id: what, attributes: { label: What is wrong? }, validations: { required: true } }
+  - { type: textarea, id: why, attributes: { label: How do you know?, description: A counterexample, calculation or reference helps most. } }

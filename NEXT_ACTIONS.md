@@ -1,0 +1,12 @@
+# Next actions
+
+**Needs the owner**
+1. Find a statistician or mathematician to review the three working papers, then the theorem pages.
+2. Decide whether the papers should stay public while review is outstanding.
+3. Ask a lawyer about the name if it will be used commercially.
+
+**Technical**
+1. Test in Firefox and Safari, on a real iPhone and iPad, and with VoiceOver.
+2. Read the January literature candidates on the `automation/literature` branch.
+3. Write the January protocol (bias and variance) before running anything.
+4. Remove the `css-what` advisory when Astro ships a fix.

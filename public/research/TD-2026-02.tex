@@ -1,0 +1,333 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{microtype}\usepackage{booktabs}\usepackage{etoolbox}\usepackage{needspace}\AtBeginEnvironment{longtable}{\needspace{15\baselineskip}\small}\usepackage{titlesec}\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}\setlength{\emergencystretch}{3em}\usepackage{fvextra}\usepackage{newunicodechar}\newunicodechar{−}{\ensuremath{-}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{α}{\ensuremath{\alpha}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={When does adjusting for a pre-treatment variable increase bias? A crossover formula with numerical checks},
+  pdfauthor={TheoremDrive, Sahil Lab},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{When does adjusting for a pre-treatment variable increase bias? A
+crossover formula with numerical checks}
+\author{TheoremDrive, Sahil Lab}
+\date{Working paper TD-2026-02, version 1.0, 29 December 2026. Not peer
+reviewed.}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+With an unmeasured confounder, adjusting for a variable that mainly
+affects exposure can increase bias. For one linear model we derive the
+exact crossover and check it by simulation in 60 settings, following a
+protocol fixed in advance. All 40 large-sample comparisons agree with
+the formula to within 0.0004. The mechanism is known; the note offers a
+compact derivation and a reproducible demonstration.
+\end{abstract}
+
+\hypertarget{plain-language-summary}{%
+\section{Plain-language summary}\label{plain-language-summary}}
+
+Researchers often adjust for every variable measured before treatment,
+``to be safe''. We study a simple model where one important cause was
+never measured. Adjusting for a variable that mainly affects \emph{who
+gets treated} can then make the answer worse. We derive exactly when
+this happens and confirm the formula in 60 simulated settings.
+
+\hypertarget{research-question}{%
+\section{Research question}\label{research-question}}
+
+With an unmeasured confounder, for which strengths does adjusting for a
+pre-treatment variable \(Z\) increase the bias of the estimated effect?
+
+\hypertarget{motivation}{%
+\section{Motivation}\label{motivation}}
+
+Advice on choosing control variables often stops at ``before treatment
+is safe''. A variable that strongly predicts treatment, but hardly
+affects the outcome, is a well-known exception.
+
+\hypertarget{literature-review}{%
+\section{Literature review}\label{literature-review}}
+
+Pearl (1) set out the graphical rules for choosing adjustment sets.
+Myers and colleagues (2) studied adjustment for instrumental variables
+by simulation. They found that it can increase bias and variance, but
+also that in most scenarios they considered the increase was small
+compared with the total error, so that reducing unmeasured confounding
+should come first. That second point limits how far our example should
+be taken. We make no claim of novelty, and our search was not
+exhaustive.
+
+\hypertarget{definitions-and-theoretical-foundation}{%
+\section{Definitions and theoretical
+foundation}\label{definitions-and-theoretical-foundation}}
+
+\(Z\), \(U\), \(e\) and \(v\) are independent standard normal. \(U\) is
+not measured. \[X=aZ+bU+e,\qquad Y=\beta X+dZ+cU+v.\] Here \(a\) is the
+effect of \(Z\) on exposure, \(d\) its direct effect on the outcome, and
+\(b\) and \(c\) are the effects of the unmeasured confounder.
+
+\hypertarget{mathematical-derivation}{%
+\section{Mathematical derivation}\label{mathematical-derivation}}
+
+Without \(Z\), the population slope is
+\(\beta+\frac{bc+ad}{a^2+b^2+1}\). With \(Z\), only the part of \(X\)
+not explained by \(Z\) matters, \(\tilde X=bU+e\), and the slope is
+\(\beta+\frac{bc}{b^2+1}\). For \(a>0\) and \(b,c,d\ge0\), comparing the
+two shows that adjustment increases the absolute bias exactly when
+\[d<\frac{abc}{b^2+1}.\] The full proof is on the
+\href{https://sahillab.com/theorem-drive/theorem/bias-amplification-formula/}{theorem
+page}.
+
+\hypertarget{assumptions}{%
+\section{Assumptions}\label{assumptions}}
+
+Linear effects, unit-variance independent disturbances, one unmeasured
+confounder, non-negative coefficients.
+
+\hypertarget{methodology}{%
+\section{Methodology}\label{methodology}}
+
+The protocol was committed before the confirmatory run
+(\href{https://github.com/sahiljangra12/theorem-drive/blob/main/research/protocols/TD-2026-02.md}{protocol}).
+We fixed \(\beta=0.5\) and \(b=c=0.7\), and crossed
+\(a\in\{0,0.5,1,2\}\), \(d\in\{0,0.1,0.2,0.4,0.8\}\) and
+\(n\in\{50,200,1000\}\), with 20,000 replicates per cell and seed
+2026122902. Formula check fixed in advance: at \(n=1000\) every
+estimated bias must lie within 4 Monte Carlo standard errors plus 0.002.
+
+\hypertarget{data-sources}{%
+\section{Data sources}\label{data-sources}}
+
+All data are simulated.
+
+\hypertarget{results}{%
+\section{Results}\label{results}}
+
+All 40 comparisons at \(n=1000\) passed. The largest gap between
+simulation and formula was 0.0004.
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+\(a\) & \(d\) & Bias without \(Z\) & Bias with \(Z\) &
+Adjusting\ldots{} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.5 & 0 & 0.282 & 0.329 & hurts \\
+0.5 & 0.2 & 0.339 & 0.329 & helps \\
+0.5 & 0.8 & 0.512 & 0.329 & helps \\
+1 & 0 & 0.197 & 0.329 & hurts \\
+1 & 0.2 & 0.277 & 0.329 & hurts \\
+1 & 0.8 & 0.518 & 0.329 & helps \\
+2 & 0 & 0.089 & 0.329 & hurts \\
+2 & 0.2 & 0.162 & 0.329 & hurts \\
+2 & 0.8 & 0.381 & 0.329 & helps \\
+\end{longtable}
+
+\begin{figure}
+\centering
+\includegraphics{fig2.pdf}
+\caption{Bias at n = 1000. Lines are the formulas; points are simulation
+results.}
+\end{figure}
+
+With \(a=2\) and \(d=0\), adjustment raises the bias from 0.089 to
+0.329. At \(a=2\) the crossover is \(d=0.658\): below it adjustment
+hurts, above it helps.
+
+\hypertarget{uncertainty}{%
+\section{Uncertainty}\label{uncertainty}}
+
+Monte Carlo standard errors of the bias at \(n=1000\) are at most
+0.0003.
+
+\hypertarget{robustness-checks}{%
+\section{Robustness checks}\label{robustness-checks}}
+
+We also compared root mean squared error. In every cell with \(a>0\),
+the option with the smaller bias also had the smaller RMSE, at all three
+sample sizes. With \(a=0\) the two biases are equal in theory, so their
+order in the simulation is only noise. There, adjusting for \(Z\) still
+helps precision when \(d\) is large.
+
+\hypertarget{sensitivity-analysis}{%
+\section{Sensitivity analysis}\label{sensitivity-analysis}}
+
+A separate TypeScript implementation repeated four cells. The largest
+difference was 1.79 combined standard errors, against a limit of 4 fixed
+in advance.
+
+\hypertarget{alternative-explanations}{%
+\section{Alternative explanations}\label{alternative-explanations}}
+
+The result does not come from sampling error or small samples: the
+formula holds in the population. It does depend on the linear model.
+
+\hypertarget{limitations}{%
+\section{Limitations}\label{limitations}}
+
+\begin{itemize}
+\tightlist
+\item
+  One linear model with one unmeasured confounder and non-negative
+  effects.
+\item
+  \(b\) and \(c\) were held fixed in the simulation, although the
+  formula covers other values.
+\item
+  In practice \(d\), \(b\) and \(c\) are unknown, so the crossover
+  cannot be computed from data. It can only guide reasoning.
+\end{itemize}
+
+\hypertarget{conclusion}{%
+\section{Conclusion}\label{conclusion}}
+
+``Adjust for everything measured before treatment'' is not a safe rule.
+In this model it is harmful when a variable drives exposure strongly and
+the outcome weakly. When a variable's own effect on the outcome is above
+the crossover, adjusting for it reduces bias. Which case applies has to
+be argued from subject knowledge.
+
+\hypertarget{code-availability}{%
+\section{Code availability}\label{code-availability}}
+
+\begin{itemize}
+\tightlist
+\item
+  Simulation code:
+  \href{https://github.com/sahiljangra12/theorem-drive/blob/main/scripts/simulate/td_2026_02.py}{\texttt{scripts/simulate/td\_2026\_02.py}}
+\item
+  Independent check:
+  \href{https://github.com/sahiljangra12/theorem-drive/blob/main/scripts/reproduce/crosscheck.test.ts}{\texttt{scripts/reproduce/crosscheck.test.ts}}
+\end{itemize}
+
+\hypertarget{data-availability}{%
+\section{Data availability}\label{data-availability}}
+
+Complete results:
+\href{https://github.com/sahiljangra12/theorem-drive/blob/main/research/results/TD-2026-02.json}{\texttt{research/results/TD-2026-02.json}}.
+
+\hypertarget{ai-usage-disclosure}{%
+\section{AI usage disclosure}\label{ai-usage-disclosure}}
+
+This paper was drafted, coded and checked with the help of an AI system
+under the direction of Sahil Lab. Automated checks compared the results
+with a second implementation. No human reviewer has yet confirmed the
+paper. It has not been peer reviewed.
+
+\hypertarget{version-history}{%
+\section{Version history}\label{version-history}}
+
+\begin{itemize}
+\tightlist
+\item
+  Version 1.0, 2026-12-29: first release.
+\end{itemize}
+
+\hypertarget{correction-pathway}{%
+\section{Correction pathway}\label{correction-pathway}}
+
+Report an error through the
+\href{https://github.com/sahiljangra12/theorem-drive/issues}{issue
+tracker}. Confirmed corrections are listed in the public
+\href{https://sahillab.com/theorem-drive/corrections/}{correction
+registry}.
+
+\hypertarget{references}{%
+\section{References}\label{references}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Judea Pearl (1995). Causal diagrams for empirical research.
+  \emph{Biometrika}, 82(4), 669-688.
+  \url{https://doi.org/10.1093/biomet/82.4.669}
+\item
+  Jessica A. Myers, Jeremy A. Rassen, Joshua J. Gagne, Krista F.
+  Huybrechts, Sebastian Schneeweiss, Kenneth J. Rothman, Marshall M.
+  Joffe, Robert J. Glynn (2011). Effects of Adjusting for Instrumental
+  Variables on Bias and Precision of Effect Estimates. \emph{American
+  Journal of Epidemiology}, 174(11), 1213-1222.
+  \url{https://doi.org/10.1093/aje/kwr364}
+\end{enumerate}
+
+\end{document}

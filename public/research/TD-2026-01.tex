@@ -1,0 +1,353 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{microtype}\usepackage{booktabs}\usepackage{etoolbox}\usepackage{needspace}\AtBeginEnvironment{longtable}{\needspace{15\baselineskip}\small}\usepackage{titlesec}\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}\setlength{\emergencystretch}{3em}\usepackage{fvextra}\usepackage{newunicodechar}\newunicodechar{−}{\ensuremath{-}}\newunicodechar{×}{\ensuremath{\times}}\newunicodechar{α}{\ensuremath{\alpha}}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Does a preliminary variance test protect the two-sample t-test? An educational replication},
+  pdfauthor={TheoremDrive, Sahil Lab},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Does a preliminary variance test protect the two-sample t-test?
+An educational replication}
+\author{TheoremDrive, Sahil Lab}
+\date{Working paper TD-2026-01, version 1.0, 29 December 2026. Not peer
+reviewed.}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A common two-step rule tests for equal variances and then chooses the
+pooled or the Welch t-test. We measure its Type I error in 24
+normal-data settings with 40,000 replicates each, following a protocol
+fixed in advance. The two-step rule stayed within 4--6\% in 17 settings
+and reached 8.9\%. Always using Welch stayed within that range in all
+24. With small, unequal and skewed samples Welch also exceeded it,
+reaching 7.9\%. The result agrees with earlier published work.
+\end{abstract}
+
+\hypertarget{plain-language-summary}{%
+\section{Plain-language summary}\label{plain-language-summary}}
+
+Some courses teach a two-step rule for comparing two averages: first
+test whether the groups are equally spread out, then pick a t-test. We
+simulated 40,000 studies in each of 24 normal-data settings where the
+two averages were truly equal. The two-step rule kept its promised 5\%
+false-alarm rate in 17 of 24 settings. Always using the Welch t-test
+kept it in all 24. The Welch test needs no first step.
+
+\hypertarget{research-question}{%
+\section{Research question}\label{research-question}}
+
+Does choosing between the pooled and the Welch t-test by a preliminary
+variance test hold the 5\% Type I error rate better than always using
+Welch?
+
+\hypertarget{motivation}{%
+\section{Motivation}\label{motivation}}
+
+The rule sounds careful, because it checks an assumption before relying
+on it. But the first test can miss a real difference in spread, and it
+misses most often in small samples, where the difference does the most
+harm.
+
+\hypertarget{literature-review}{%
+\section{Literature review}\label{literature-review}}
+
+Welch (1) gave the approximate solution for unequal variances. Brown and
+Forsythe (2) proposed the robust variance test used here. Zimmerman (3)
+simulated a two-stage procedure and concluded that it does not protect
+the significance level and that an unconditional separate-variances test
+is preferable. Our study is an educational replication of that
+conclusion on a different grid and with a different variance test. We
+make no claim of novelty, and our search was not exhaustive.
+
+\hypertarget{definitions-and-theoretical-foundation}{%
+\section{Definitions and theoretical
+foundation}\label{definitions-and-theoretical-foundation}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Pooled t}: uses one variance estimate for both groups. Exact
+  when variances are equal and data are normal.
+\item
+  \textbf{Welch t}: uses separate variances and approximate degrees of
+  freedom.
+\item
+  \textbf{Two-step}: Brown--Forsythe test at 0.05; Welch if it rejects,
+  pooled if not.
+\item
+  \textbf{Type I error}: the probability of rejecting when the means are
+  equal.
+\end{itemize}
+
+Let \(R_P\), \(R_W\) be the rejection events and \(G\) the event that
+the variance test rejects. The two-step rate is
+\(P(R_W\cap G)+P(R_P\cap G^c)\). When variances differ and the smaller
+group has the larger one, \(P(R_P)\) is far above 0.05. The rule
+inherits that error whenever \(G\) does not occur.
+
+\hypertarget{why-the-pooled-test-fails}{%
+\subsection{Why the pooled test fails}\label{why-the-pooled-test-fails}}
+
+With group sizes \(n_1,n_2\) and variances \(\sigma_1^2,\sigma_2^2\),
+the numerator has variance \(\sigma_1^2/n_1+\sigma_2^2/n_2\). In large
+samples the pooled estimate of that quantity tends to
+\[\left(\frac{1}{n_1}+\frac{1}{n_2}\right)\frac{n_1\sigma_1^2+n_2\sigma_2^2}{n_1+n_2}=\frac{\sigma_1^2}{n_2}+\frac{\sigma_2^2}{n_1}.\]
+The sample sizes appear with the wrong variances. With equal sizes the
+two expressions agree. With unequal sizes the test is too liberal or too
+conservative.
+
+\hypertarget{assumptions}{%
+\section{Assumptions}\label{assumptions}}
+
+Independent observations. Normal data in the main analysis; shifted
+lognormal data (log-SD 0.5) in the robustness check.
+
+\hypertarget{methodology}{%
+\section{Methodology}\label{methodology}}
+
+The protocol was committed to the public repository before the
+confirmatory run
+(\href{https://github.com/sahiljangra12/theorem-drive/blob/main/research/protocols/TD-2026-01.md}{protocol}).
+Six pairs of group sizes were crossed with SD ratios of 1, 1.5, 2 and 3.
+Each cell used 40,000 simulated studies, seed 2026122901. The rule fixed
+in advance: a procedure holds its level if its rate lies in {[}0.040,
+0.060{]} in all 24 normal null cells. The reporting follows the general
+advice of Morris, White and Crowther (4).
+
+\hypertarget{data-sources}{%
+\section{Data sources}\label{data-sources}}
+
+All data are simulated. No people were studied.
+
+\hypertarget{results}{%
+\section{Results}\label{results}}
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Procedure & Cells within 4--6\% & Lowest rate & Highest rate \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pooled & 12 of 24 & 0.3\% & 21.0\% \\
+Two-step & 17 of 24 & 3.0\% & 8.9\% \\
+Welch & 24 of 24 & 4.8\% & 5.2\% \\
+\end{longtable}
+
+By the rule set in advance, Welch holds its level on normal data. The
+other two do not. The largest two-step error, 8.9\%, came with
+\(n_1=30\), \(n_2=10\) and SD ratio 2. There the variance test rejected
+in only 60.2\% of studies.
+
+\begin{figure}
+\centering
+\includegraphics{fig1.pdf}
+\caption{Type I error of three procedures on normal data. Each point is
+one setting; the band is the 4--6\% range fixed in advance.}
+\end{figure}
+
+\textbf{Power.} When variances are equal and sizes are 30 and 10, the
+pooled test has power 77.8\% against 74.5\% for Welch. That is the price
+of not assuming equal variances. At equal sizes the difference is at
+most 0.5 percentage points when the SDs are equal.
+
+\hypertarget{uncertainty}{%
+\section{Uncertainty}\label{uncertainty}}
+
+The Monte Carlo standard error of a rate near 0.05 is about 0.0011. The
+conclusions rest on gaps many times larger.
+
+\hypertarget{robustness-checks}{%
+\section{Robustness checks}\label{robustness-checks}}
+
+On skewed data Welch is no longer always near 5\%. Its rate ranged from
+4.1\% to 7.9\%, and the worst case was sizes 30 and 10 with SD ratio 3.
+The two-step rule ranged from 3.4\% to 10.6\%. Welch corrects for
+unequal variances, not for skewness in small samples.
+
+\hypertarget{sensitivity-analysis}{%
+\section{Sensitivity analysis}\label{sensitivity-analysis}}
+
+A separate TypeScript implementation, with its own random generator,
+repeated six cells for all three procedures. The largest difference was
+1.52 combined standard errors. The limit fixed in advance was 4.
+
+\hypertarget{alternative-explanations}{%
+\section{Alternative explanations}\label{alternative-explanations}}
+
+A stricter or more powerful variance test would change the numbers. It
+would not remove the mechanism: the choice of test still depends on a
+noisy preliminary result.
+
+\hypertarget{limitations}{%
+\section{Limitations}\label{limitations}}
+
+\begin{itemize}
+\tightlist
+\item
+  Two-sided tests at one α, six pairs of sizes, two data shapes.
+\item
+  We did not study rank-based, permutation or bootstrap alternatives.
+\item
+  A pattern in simulated cells is not a proof for all settings.
+\end{itemize}
+
+\hypertarget{conclusion}{%
+\section{Conclusion}\label{conclusion}}
+
+In these settings, a preliminary variance test did not protect the
+t-test, and always using Welch did when data were normal. For small,
+unequal and skewed samples, neither should be trusted without checking.
+
+\hypertarget{code-availability}{%
+\section{Code availability}\label{code-availability}}
+
+\begin{itemize}
+\tightlist
+\item
+  Simulation code:
+  \href{https://github.com/sahiljangra12/theorem-drive/blob/main/scripts/simulate/td_2026_01.py}{\texttt{scripts/simulate/td\_2026\_01.py}}
+\item
+  Independent check:
+  \href{https://github.com/sahiljangra12/theorem-drive/blob/main/scripts/reproduce/crosscheck.test.ts}{\texttt{scripts/reproduce/crosscheck.test.ts}}
+\end{itemize}
+
+\hypertarget{data-availability}{%
+\section{Data availability}\label{data-availability}}
+
+Complete results:
+\href{https://github.com/sahiljangra12/theorem-drive/blob/main/research/results/TD-2026-01.json}{\texttt{research/results/TD-2026-01.json}}.
+
+\hypertarget{ai-usage-disclosure}{%
+\section{AI usage disclosure}\label{ai-usage-disclosure}}
+
+This paper was drafted, coded and checked with the help of an AI system
+under the direction of Sahil Lab. Automated checks compared the results
+with a second implementation. No human reviewer has yet confirmed the
+paper. It has not been peer reviewed.
+
+\hypertarget{version-history}{%
+\section{Version history}\label{version-history}}
+
+\begin{itemize}
+\tightlist
+\item
+  Version 1.0, 2026-12-29: first release.
+\end{itemize}
+
+\hypertarget{correction-pathway}{%
+\section{Correction pathway}\label{correction-pathway}}
+
+Report an error through the
+\href{https://github.com/sahiljangra12/theorem-drive/issues}{issue
+tracker}. Confirmed corrections are listed in the public
+\href{https://sahillab.com/theorem-drive/corrections/}{correction
+registry}.
+
+\hypertarget{references}{%
+\section{References}\label{references}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  B. L. Welch (1947). The generalization of `Student's' problem when
+  several different population variances are involved.
+  \emph{Biometrika}, 34(1-2), 28-35.
+  \url{https://doi.org/10.1093/biomet/34.1-2.28}
+\item
+  Morton B. Brown, Alan B. Forsythe (1974). Robust Tests for the
+  Equality of Variances. \emph{Journal of the American Statistical
+  Association}, 69(346), 364-367.
+  \url{https://doi.org/10.1080/01621459.1974.10482955}
+\item
+  Donald W. Zimmerman (2004). A note on preliminary tests of equality of
+  variances. \emph{British Journal of Mathematical and Statistical
+  Psychology}, 57(1), 173-181.
+  \url{https://doi.org/10.1348/000711004849222}
+\item
+  Tim P. Morris, Ian R. White, Michael J. Crowther (2019). Using
+  simulation studies to evaluate statistical methods. \emph{Statistics
+  in Medicine}, 38(11), 2074-2102.
+  \url{https://doi.org/10.1002/sim.8086}
+\end{enumerate}
+
+\end{document}

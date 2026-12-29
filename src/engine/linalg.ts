@@ -58,16 +58,18 @@ export function qrp(A: Mat, tol = 1e-10) {
   const applyQt = (b: Vec) => { const y = b.slice(); for (const v of vs) { const vv = dot(v, v); if (vv === 0) continue; const s = (2 * dot(v, y)) / vv; for (let i = 0; i < m; i++) y[i] -= s * v[i]; } return y; };
   return { R, piv, rank, applyQt, m, n };
 }
-/** Least squares. Aliased columns (rank deficiency) get coefficient null, as R's lm does with NA. */
+/** Columns are scaled to unit length first, so the rank decision does not depend on units (a year next to an
+ *  intercept, or GNP next to a price index). Without this, valid columns can look negligible.
+ *  Least squares. Aliased columns (rank deficiency) get coefficient null, as R's lm does with NA. */
 export function lstsq(A: Mat, b: Vec, tol = 1e-10) {
-  const f = qrp(A, tol), y = f.applyQt(b), r = f.rank, z = new Array(r).fill(0);
+  const sc = A[0].map((_, j) => { const v = norm(A.map((q) => q[j])); return v > 1e-150 && Number.isFinite(v) ? v : 1; }), f = qrp(A.map((q) => q.map((v, j) => v / sc[j])), tol), y = f.applyQt(b), r = f.rank, z = new Array(r).fill(0);
   for (let i = r - 1; i >= 0; i--) { let s = y[i]; for (let j = i + 1; j < r; j++) s -= f.R[i][j] * z[j]; z[i] = s / f.R[i][i]; }
-  const x: (number | null)[] = new Array(f.n).fill(null); for (let i = 0; i < r; i++) x[f.piv[i]] = z[i];
+  const x: (number | null)[] = new Array(f.n).fill(null); for (let i = 0; i < r; i++) x[f.piv[i]] = z[i] / sc[f.piv[i]];
   // (R'R)^-1 for the estimated columns, from R^-1 by back substitution
   const Ri = zeros(r, r);
   for (let c = 0; c < r; c++) for (let i = c; i >= 0; i--) { let s = i === c ? 1 : 0; for (let j = i + 1; j <= c; j++) s -= f.R[i][j] * Ri[j][c]; Ri[i][c] = s / f.R[i][i]; }
   const cov: Mat = Array.from({ length: f.n }, () => new Array(f.n).fill(NaN));
-  for (let i = 0; i < r; i++) for (let j = 0; j < r; j++) { let s = 0; for (let k = Math.max(i, j); k < r; k++) s += Ri[i][k] * Ri[j][k]; cov[f.piv[i]][f.piv[j]] = s; }
+  for (let i = 0; i < r; i++) for (let j = 0; j < r; j++) { let s = 0; for (let k = Math.max(i, j); k < r; k++) s += Ri[i][k] * Ri[j][k]; cov[f.piv[i]][f.piv[j]] = s / (sc[f.piv[i]] * sc[f.piv[j]]); }
   return { x, rank: r, xtxInv: cov, aliased: f.piv.slice(r).sort((a, b) => a - b) };
 }
 export function solve(A: Mat, b: Vec): Vec | null {
@@ -103,7 +105,8 @@ export function eig2(A: Mat): { real: boolean; values: [number, number]; imag: n
 export function svd(A: Mat): { U: Mat; s: Vec; V: Mat } {
   const m = A.length, n = A[0].length;
   if (m < n) { const t = svd(transpose(A)); return { U: t.V, s: t.s, V: t.U }; }
-  const U = A.map((r) => r.slice()), V = eye(n);
+  const big = Math.max(...A.flat().map(Math.abs)), k0 = big > 0 && Number.isFinite(big) ? big : 1; // scale so that squares cannot underflow or overflow
+  const U = A.map((r) => r.map((v) => v / k0)), V = eye(n);
   for (let sweep = 0; sweep < 100; sweep++) {
     let rot = false;
     for (let p = 0; p < n - 1; p++) for (let q = p + 1; q < n; q++) {
@@ -123,7 +126,7 @@ export function svd(A: Mat): { U: Mat; s: Vec; V: Mat } {
       for (let e = 0; e < m; e++) { let v = new Array(m).fill(0); v[e] = 1; for (let k = 0; k < 2; k++) for (const c of cols) { const d = dot(v, c); v = v.map((x, i) => x - d * c[i]); } const nn = norm(v); if (nn > 1e-6) { cols.push(v.map((x) => x / nn)); break; } }
     }
   }
-  return { U: transpose(cols), s: idx.map((i) => (s[i] > 1e-14 * smax ? s[i] : 0)), V: V.map((r) => idx.map((i) => r[i])) };
+  return { U: transpose(cols), s: idx.map((i) => (s[i] > 1e-14 * smax ? s[i] * k0 : 0)), V: V.map((r) => idx.map((i) => r[i])) };
 }
 export function pca(X: Mat, scale = false) {
   const n = X.length, p = X[0].length; if (n < 2) throw new Error('PCA needs at least two observations.');

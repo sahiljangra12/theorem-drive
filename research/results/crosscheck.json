@@ -170,7 +170,7 @@
    "n": 50,
    "m": "without",
    "python": 0.32734350475967366,
-   "typescript": 0.3282153875472378,
+   "typescript": 0.32821538754723784,
    "z": 0.43
   },
   {
@@ -179,7 +179,7 @@
    "n": 50,
    "m": "with",
    "python": 0.3271501198990354,
-   "typescript": 0.32836919197059317,
+   "typescript": 0.3283691919705933,
    "z": 0.59
   },
   {
@@ -188,7 +188,7 @@
    "n": 200,
    "m": "without",
    "python": 0.23638536997539217,
-   "typescript": 0.23647365281079105,
+   "typescript": 0.23647365281079114,
    "z": 0.11
   },
   {
@@ -197,7 +197,7 @@
    "n": 200,
    "m": "with",
    "python": 0.3284481682116409,
-   "typescript": 0.3277040039152362,
+   "typescript": 0.32770400391523624,
    "z": -0.76
   },
   {
@@ -206,7 +206,7 @@
    "n": 200,
    "m": "without",
    "python": 0.3807485104336833,
-   "typescript": 0.3800010710028674,
+   "typescript": 0.3800010710028671,
    "z": -1.45
   },
   {
@@ -215,7 +215,7 @@
    "n": 200,
    "m": "with",
    "python": 0.32784975738770283,
-   "typescript": 0.32962637592737265,
+   "typescript": 0.3296263759273725,
    "z": 1.79
   },
   {
@@ -233,7 +233,7 @@
    "n": 50,
    "m": "with",
    "python": 0.32853576048745126,
-   "typescript": 0.3313984954277424,
+   "typescript": 0.33139849542774236,
    "z": 1.39
   }
  ],
@@ -241,62 +241,62 @@
   {
    "degree": 1,
    "rank": 2,
-   "coefLRE": 15.95
+   "coefLRE": 15.18
   },
   {
    "degree": 2,
    "rank": 3,
-   "coefLRE": 13.39
+   "coefLRE": 13.59
   },
   {
    "degree": 3,
    "rank": 4,
-   "coefLRE": 12.34
+   "coefLRE": 11.64
   },
   {
    "degree": 4,
    "rank": 5,
-   "coefLRE": 11.1
+   "coefLRE": 10.74
   },
   {
    "degree": 5,
    "rank": 6,
-   "coefLRE": 9.62
+   "coefLRE": 9.12
   },
   {
    "degree": 6,
    "rank": 7,
-   "coefLRE": 7.89
+   "coefLRE": 8.31
   },
   {
    "degree": 7,
    "rank": 8,
-   "coefLRE": 7.12
+   "coefLRE": 6.48
   },
   {
    "degree": 8,
    "rank": 9,
-   "coefLRE": 5.58
+   "coefLRE": 5.09
   },
   {
    "degree": 9,
    "rank": 10,
-   "coefLRE": 4.84
+   "coefLRE": 3.74
   },
   {
    "degree": 10,
    "rank": 11,
-   "coefLRE": 2.79
+   "coefLRE": 2.07
   },
   {
    "degree": 11,
    "rank": 12,
-   "coefLRE": 1.22
+   "coefLRE": 0.61
   },
   {
    "degree": 12,
    "rank": 13,
-   "coefLRE": 0
+   "coefLRE": 0.02
   }
  ]
 }

@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import { room } from '../lib/site';
+---
+<Base title="Protocol builder" description="Plan a study in twenty steps, with warnings for undefined outcomes, unsupported causal claims and missing data plans."><Head title="Protocol builder" text="Twenty steps from a problem to a plan. It warns you about common gaps. Your text stays in this browser until you download or delete it." /><section class="wrap"><div data-tool="protocol" style={room("protocol")}><p class="status">Loading the builder. It needs JavaScript.</p></div><div class="note"><p>The warnings are simple rules. They cannot tell whether a study is sound, ethical or new. Research with people needs approval from an ethics board before it begins.</p></div></section></Base>

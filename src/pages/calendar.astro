@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import cal from '../data/calendar.json'; import { url } from '../lib/site';
+---
+<Base title="2027 research calendar" description="Twelve planned investigations for 2027, one a month."><Head title="2027 research calendar" text="Plans, not results. Each study needs a written protocol before its main run. A study that is not ready will be late, and that is fine." /><section class="wrap"><div class="rows">{cal.map((c) => <div class="row" id={c.month.toLowerCase()}><h2 style="font-size:1.2rem">{c.month}: {c.topic}</h2><p style="color:var(--text)">{c.question}</p><p>{c.plan}</p><span class="meta">{c.status}</span>{c.exp && <p><a href={url(`/experiment/${c.exp}/`)}>Explore the idea now</a></p>}</div>)}</div></section></Base>
+<style>.row{scroll-margin-top:80px}.meta{grid-row:1;grid-column:2}@media(max-width:520px){.meta{grid-row:auto;grid-column:1}}</style>

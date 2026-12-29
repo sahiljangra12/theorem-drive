@@ -1,0 +1,47 @@
+name: Nightly reference checks
+# 03:17 New York time. Recomputes every reference value in Python and R, then tests the engine against them.
+on:
+  schedule: [{ cron: '17 7 * * *' }, { cron: '17 8 * * *' }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: nightly, cancel-in-progress: true }
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs: { run: '${{ steps.g.outputs.run }}' }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: g
+        run: sh scripts/validate/ny_gate.sh "$FIRED" "17 7 * * *" "17 8 * * *" >> "$GITHUB_OUTPUT"
+        env: { FIRED: '${{ github.event.schedule }}' }
+  numerical:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.13', cache: pip }
+      - run: pip install -q -r requirements.txt
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with: { environment-file: validation/r/environment.yml, cache-environment: true }
+      - name: Recompute Python and R references
+        run: |
+          cp validation/fixtures/python.json /tmp/py.json; cp validation/fixtures/r.json /tmp/r.json
+          python validation/python/make_fixtures.py
+          micromamba run -n r Rscript validation/r/make_fixtures.R
+          python validation/python/compare.py /tmp/py.json validation/fixtures/python.json
+          python validation/python/compare.py /tmp/r.json validation/fixtures/r.json
+      - run: npm test
+      - name: Repeat part of each study in the second implementation
+        run: npx vitest run --config vitest.repro.config.ts
+      - name: Summary
+        if: always()
+        run: echo "Nightly check finished on $(TZ=America/New_York date '+%Y-%m-%d %H:%M %Z') with status ${{ job.status }}." >> "$GITHUB_STEP_SUMMARY"

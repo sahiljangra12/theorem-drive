@@ -1,0 +1,10 @@
+---
+import { exp, mod } from '../lib/content'; import { tex } from '../lib/render'; import { url, room } from '../lib/site'; const { id, heading = 3, compact = false } = Astro.props; const e = exp(id); const H = `h${heading}` as any;
+---
+<article id={compact ? undefined : `exp-${id}`} style="margin:34px 0 10px">
+{!compact && <H style="font-size:1.3rem;margin-bottom:4px"><a href={url(`/experiment/${id}/`)} style="color:inherit;text-decoration:none">{e.title}</a></H>}
+{!compact && <p class="lead" style="margin:0 0 4px">{e.question}</p>}
+<div class="lab" data-exp={id} data-mod={mod(id)} style={room(id)}><p class="status">Loading the experiment. It needs JavaScript.</p></div>
+<div class="tex-scroll" tabindex="0" set:html={tex(e.tex, true)} />
+<p style="max-width:72ch">{e.explain}</p><p style="max-width:72ch;color:var(--muted)"><strong style="color:var(--text)">Keep in mind.</strong> {e.caution}</p>
+</article>

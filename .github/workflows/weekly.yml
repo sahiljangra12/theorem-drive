@@ -1,0 +1,67 @@
+name: Weekly reproducibility review
+# Sunday 04:23 New York time. Notebooks, studies, formal proofs, citations and the full browser suite.
+on:
+  schedule: [{ cron: '23 8 * * 0' }, { cron: '23 9 * * 0' }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: weekly, cancel-in-progress: true }
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs: { run: '${{ steps.g.outputs.run }}' }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: g
+        run: sh scripts/validate/ny_gate.sh "$FIRED" "23 8 * * 0" "23 9 * * 0" >> "$GITHUB_OUTPUT"
+        env: { FIRED: '${{ github.event.schedule }}' }
+  reproduce:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.13', cache: pip }
+      - run: pip install -q -r requirements.txt
+      - uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39 # v3.2.1
+        with: { environment-file: validation/r/environment.yml, cache-environment: true }
+      - name: Run every notebook from a clean session and compare with R
+        run: |
+          cp src/data/notebooks.json /tmp/old.json
+          python research/notebooks/build.py
+          micromamba run -n r python validation/r/compare_notebooks.py Rscript
+          python scripts/validate/compare_results.py /tmp/old.json src/data/notebooks.json
+      - name: Re-run the three studies
+        run: |
+          for i in 1 2 3; do cp research/results/TD-2026-0$i.json /tmp/s$i.json; python scripts/simulate/td_2026_0$i.py > /dev/null; done
+          python scripts/validate/compare_results.py /tmp/s1.json research/results/TD-2026-01.json
+          python scripts/validate/compare_results.py /tmp/s2.json research/results/TD-2026-02.json
+      - name: Check the formal proofs
+        run: |
+          curl -sSfL https://github.com/leanprover/lean4/releases/download/v4.20.0/lean-4.20.0-linux.tar.zst | tar --zstd -xf - -C /tmp
+          /tmp/lean-4.20.0-linux/bin/lean mathematics/formal-proofs/TheoremDrive.lean | tee /tmp/lean.txt
+          ! grep -q sorryAx /tmp/lean.txt
+      - name: Check every citation again
+        run: python scripts/literature/verify_references.py --check | tee -a "$GITHUB_STEP_SUMMARY"
+  browser:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.13', cache: pip }
+      - run: pip install -q -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: npm run build && npm run verify:links
+      - run: python tests/e2e/run.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: npm audit --audit-level=high

@@ -1,0 +1,36 @@
+name: Literature discovery
+# 12:07 New York time, Monday and Thursday. Writes titles and links to the separate branch automation/literature. Never touches main.
+on:
+  schedule: [{ cron: '7 16 * * 1,4' }, { cron: '7 17 * * 1,4' }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: literature }
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs: { run: '${{ steps.g.outputs.run }}' }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - id: g
+        run: sh scripts/validate/ny_gate.sh "$FIRED" "7 16 * * 1,4" "7 17 * * 1,4" >> "$GITHUB_OUTPUT"
+        env: { FIRED: '${{ github.event.schedule }}' }
+  discover:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.13' }
+      - name: Search and save to the automation branch
+        run: |
+          B=automation/literature
+          if git fetch origin "$B" 2>/dev/null; then git show "origin/$B:research/literature/inbox.json" > research/literature/inbox.json || rm -f research/literature/inbox.json; fi
+          python scripts/literature/discover.py | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name 'theorem-drive automation'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C "$B"; git add -f research/literature/inbox.json
+          git diff --cached --quiet || (git commit -qm 'Literature candidates for human reading' && git push -f origin "HEAD:refs/heads/$B")

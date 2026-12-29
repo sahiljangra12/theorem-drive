@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro'; import { url } from '../lib/site';
+---
+<Base title="Page not found" description="This page does not exist." noindex><div class="narrow" style="padding:90px 0 60px"><h1>This page does not exist.</h1><p class="lead" style="margin:18px 0 26px">The address may have changed or contain a typing error.</p><div class="btns"><a class="btn primary" href={url('/search/')}>Search the site</a><a class="btn" href={url('/')}>Go to the homepage</a></div></div></Base>

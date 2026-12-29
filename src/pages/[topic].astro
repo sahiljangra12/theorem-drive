@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'; import Head from '../components/Head.astro'; import Exp from '../components/Exp.astro'; import { topics, concepts, theorem, labs, notebooks, exp } from '../lib/content'; import { md } from '../lib/render'; import { url } from '../lib/site';
+export function getStaticPaths() { return topics.map((t) => ({ params: { topic: t.id }, props: { t } })); }
+const { t } = Astro.props; const cs = concepts.filter((c) => t.areas.includes(c.meta.area)); const first = t.exps[0], more = t.exps.slice(1);
+---
+<Base title={t.title} description={t.blurb}><Head title={t.title} text={t.blurb} />
+{cs.length > 0 && <section class="block" style="padding-top:0"><div class="wrap"><h2>Concepts</h2><div class="grid">{cs.map((c) => <a class="card" href={url(`/mathematics/${c.id}/`)}><h3>{c.meta.title}</h3><p>{c.meta.summary}</p></a>)}</div></div></section>}
+{t.body && <section class="block" style="padding-top:0"><div class="narrow prose" set:html={md(t.body)} /></section>}
+<section class="block alt"><div class="wrap"><h2>Laboratories</h2><div class="grid wide">{t.labs.map((i) => { const l = labs.find((x) => x.id === i)!; return <a class="card" href={url(`/lab/${i}/`)}><h3>{l.title}</h3><p>{l.blurb}</p></a>; })}</div></div></section>
+<section class="block"><div class="wrap"><h2>Try it here</h2><Exp id={first} />{more.length > 0 && <div class="rows">{more.map((i) => { const e = exp(i); return <a class="row" href={url(`/experiment/${i}/`)}><h3>{e.title}</h3><p>{e.question}</p></a>; })}</div>}</div></section>
+<section class="block alt"><div class="wrap"><h2>Theorems and notebooks</h2><div class="rows">{t.ths.map((i) => { const x = theorem(i); return <a class="row" href={url(`/theorem/${i}/`)}><h3>{x.meta.title}</h3><p>{x.meta.summary}</p><span class="meta">{x.meta.proof === 'sketch' ? 'Proof sketch' : 'Complete proof'}</span></a>; })}{t.nbs.map((i) => { const n = notebooks.find((x) => x.id === i)!; return <a class="row" href={url(`/notebooks/${i}/`)}><h3>{n.title}</h3><p>{n.question}</p><span class="meta">Notebook</span></a>; })}</div></div></section></Base>

@@ -59,7 +59,7 @@ print("RESULT " + json.dumps(result))
 
 # ## Interpretation
 # 
-# 20 economies have at least one missing year, 213 missing values in all. The median went from $1,590 in 1990 to $7,827 in 2023, but the first covers 190 economies and the second 199. Part of the change is therefore a change in who is counted, and these are current dollars, not adjusted for inflation.
+# 20 economies have at least one missing year, 213 missing values in all. The median went from US\$1,590 in 1990 to US\$7,827 in 2023, but the first covers 190 economies and the second 199. Part of the change is therefore a change in who is counted, and these are current dollars, not adjusted for inflation.
 
 # ## Limitations
 # 

@@ -1,0 +1,31 @@
+---
+import '@fontsource-variable/inter/wght.css'; import '@fontsource-variable/source-serif-4/wght.css'; import '@fontsource/ibm-plex-mono/latin-400.css'; import 'katex/dist/katex.min.css'; import '../styles/global.css'; import serif from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url'; import kMain from 'katex/dist/fonts/KaTeX_Main-Regular.woff2?url'; import kMath from 'katex/dist/fonts/KaTeX_Math-Italic.woff2?url'; import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import { url, primary, groups, REPO } from '../lib/site';
+interface Props { title: string; description: string; type?: string; noindex?: boolean; wide?: boolean }
+const { title, description, type = 'website', noindex } = Astro.props; const full = title === 'TheoremDrive' ? 'TheoremDrive: interactive mathematics, statistics and research' : `${title} | TheoremDrive`; const canon = new URL(Astro.url.pathname, Astro.site).href, og = new URL(url('/branding/og.png'), Astro.site).href, here = Astro.url.pathname;
+const mark = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 27 L32 34 L46 27 V59 L18 45 Z" fill="var(--m2)"/><path d="M32 5 L61 19.5 L32 34 L3 19.5 Z" fill="var(--m1)"/><path d="M17.5 12.25 L46.5 26.75" stroke="var(--m3)" stroke-width="3.6"/></svg>`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><title>{full}</title><meta name="description" content={description} /><link rel="canonical" href={canon} />{noindex && <meta name="robots" content="noindex" />}
+<meta property="og:title" content={full} /><meta property="og:description" content={description} /><meta property="og:type" content={type} /><meta property="og:url" content={canon} /><meta property="og:image" content={og} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:site_name" content="TheoremDrive" /><meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />{type === 'article' && [serif, kMain, kMath].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+<link rel="icon" href={url('/icons/favicon.svg')} type="image/svg+xml" /><link rel="apple-touch-icon" href={url('/icons/apple-touch-icon.png')} /><link rel="manifest" href={url('/manifest.webmanifest')} /><meta name="theme-color" content="#050711" /><meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<script is:inline>try{var t=localStorage.getItem('td:theme');if(t)t=JSON.parse(t);if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<style is:global>:root{--m1:#8A80FF;--m2:#4C41C4;--m3:#F2C97F}:root[data-theme='light']{--m1:#5243D9;--m2:#2E2495;--m3:#F0B849}</style>
+<slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href={url('/')}><Fragment set:html={mark} />TheoremDrive</a>
+<nav class="nav" aria-label="Main">{primary.map(([n, h]) => <a href={url(h)} aria-current={here.startsWith(url(h)) ? 'page' : undefined}>{n}</a>)}</nav>
+<div class="tools"><a class="icon-btn" href={url('/search/')} aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></a><button class="icon-btn" type="button" id="theme" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16Z" fill="currentColor"/></svg></button><button class="icon-btn" type="button" id="menu" aria-label="All pages" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button></div></div></header>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="All pages" hidden><div class="wrap" style="display:flex;justify-content:space-between;align-items:center"><span class="brand"><Fragment set:html={mark} />TheoremDrive</span><button class="icon-btn" type="button" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><nav aria-label="All pages">{groups.map(([g, l]) => <div><h2>{g}</h2>{l.map(([n, h]) => <a href={url(h)}>{n}</a>)}</div>)}</nav></div>
+<main id="main"><slot /></main>
+<footer><div class="wrap"><div class="cols">{groups.map(([g, l]) => <div><h2>{g}</h2>{l.map(([n, h]) => <a href={url(h)}>{n}</a>)}</div>)}</div><p class="fine">TheoremDrive is a division of Sahil Lab. It is an educational and research site, made with the help of AI and checked by automated tests. Nothing here has been peer reviewed. <a href={REPO} style="display:inline;text-decoration:underline">Source code and data</a></p></div></footer>
+<script>import '../labs/boot';
+const d = document.documentElement, $ = (i: string) => document.getElementById(i)!; $('theme').onclick = () => { const l = d.dataset.theme === 'light'; if (l) delete d.dataset.theme; else d.dataset.theme = 'light'; try { localStorage.setItem('td:theme', JSON.stringify(l ? 'dark' : 'light')); } catch { /* storage off */ } document.dispatchEvent(new Event('themechange')); };
+const s = $('sheet'), m = $('menu'), rest = [...document.body.children].filter((e) => e !== s) as HTMLElement[], open = (o: boolean) => { s.hidden = !o; m.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; rest.forEach((e) => (e.inert = o)); (o ? $('close') : m).focus(); }; m.onclick = () => open(true); $('close').onclick = () => open(false); s.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });</script>
+</body></html>
