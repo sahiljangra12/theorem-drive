@@ -183,10 +183,24 @@ All data are simulated.
 All 40 comparisons at \(n=1000\) passed. The largest gap between
 simulation and formula was 0.0004.
 
-\begin{longtable}[]{@{}lllll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
 \toprule\noalign{}
-\(a\) & \(d\) & Bias without \(Z\) & Bias with \(Z\) &
-Adjusting\ldots{} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Value of \(a\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value of \(d\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Bias without \(Z\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Bias with \(Z\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Adjusting\ldots{}
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}

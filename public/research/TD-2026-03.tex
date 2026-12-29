@@ -170,9 +170,27 @@ Constructed numbers. The study has no random component.
 \hypertarget{results}{%
 \section{Results}\label{results}}
 
-\begin{longtable}[]{@{}llllll@{}}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
 \toprule\noalign{}
-Degree & \(\kappa(X)\) & Explicit inverse & Cholesky & QR & SVD \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Degree
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Condition number \(\kappa(X)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Explicit inverse
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cholesky
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+QR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SVD
+\end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}

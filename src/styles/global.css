@@ -53,7 +53,7 @@ input[type=range] { appearance: none; -webkit-appearance: none; background: tran
 footer { background: var(--bg2); margin-top: 60px; padding: 44px 0 36px; color: var(--muted); font-size: .92rem; } footer .cols { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } footer h2 { font-size: .92rem; color: var(--text); letter-spacing: 0; margin-bottom: 6px; } footer a { color: var(--muted); display: block; padding: 5px 0; text-decoration: none; } footer a:hover { color: var(--text); text-decoration: underline; } footer .fine { margin-top: 26px; max-width: 80ch; }
 @media (max-width: 520px) { .wrap, .narrow { width: calc(100% - 32px); } .row { grid-template-columns: 1fr; } .page-head { padding-top: 34px; } th, td { padding: 8px 8px; } }
 @media (min-width: 2200px) { .wrap { width: min(1560px, 100% - 80px); } body { font-size: 18px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; scroll-behavior: auto !important; } }
 @media print { .top, footer, .lab .panel, .btns { display: none; } body { background: #fff; color: #000; } }
 .row h2 { font-size: 1.14rem; letter-spacing: -.012em; } .row, .prose a, .prose li { overflow-wrap: anywhere; } .prose :not(pre) > code { overflow-wrap: anywhere; } .tex-scroll { padding: 3px 0; } #main h2 { scroll-margin-top: 80px; } .lab h2 { font-size: 1.2rem; }
 .lab.inputs-first .panel { order: 0; }
