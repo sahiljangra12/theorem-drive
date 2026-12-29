@@ -5,6 +5,8 @@
 2. Decide whether the papers should stay public while review is outstanding.
 3. Ask a lawyer about the name if it will be used commercially.
 
+4. Create the first release tag: `git tag v1.0.0 && git push origin v1.0.0`. This saves a restorable copy of the site.
+
 **Technical**
 1. Test in Firefox and Safari, on a real iPhone and iPad, and with VoiceOver.
 2. Read the January literature candidates on the `automation/literature` branch.
