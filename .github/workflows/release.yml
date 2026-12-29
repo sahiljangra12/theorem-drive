@@ -3,6 +3,8 @@ name: Archive release
 on:
   push: { tags: ['v*'] }
 permissions: { contents: read }
+# "bash" here turns on pipefail, so a failure before a pipe is not hidden.
+defaults: { run: { shell: bash } }
 jobs:
   archive:
     runs-on: ubuntu-latest

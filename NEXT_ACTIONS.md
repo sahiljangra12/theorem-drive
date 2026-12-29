@@ -10,3 +10,4 @@
 2. Read the January literature candidates on the `automation/literature` branch.
 3. Write the January protocol (bias and variance) before running anything.
 4. Remove the version overrides in `package.json` when SVGO updates its own dependencies.
+5. Review the open Dependabot request for Python packages. New versions can move the last digits of stored results, so rebuild the notebooks and studies if you merge it.

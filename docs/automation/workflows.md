@@ -13,3 +13,5 @@
 **Failure.** A failed job changes nothing and the live site stays as it was. GitHub emails the owner, depending on notification settings. Re-run it from the Actions tab.
 
 **Pause.** Actions tab, pick the workflow, then "Disable workflow". GitHub also pauses schedules in a public repository after 60 days without activity, and emails first.
+
+The weekly job re-runs TD-2026-03 but does not compare every digit, because rounding error differs between processors.
