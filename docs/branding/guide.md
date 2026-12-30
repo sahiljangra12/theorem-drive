@@ -1,10 +1,7 @@
 # Brand
 
-- **Mark:** two planes that meet in a line and form a T. Files: `public/branding/`.
-- **Tagline:** Accelerating scientific discovery. **Line of descent:** A division of Sahil Lab.
-- **Type:** Source Serif 4 for headings, Inter for text, IBM Plex Mono for code and numbers.
-- **Colours:** defined once as variables in the site stylesheet. Dark is the default. Charts use the same colours, chosen for contrast in both themes.
-- **Do not** stretch, recolour or add effects to the mark, or change the Sahil Lab logo.
-- `scripts/bootstrap_brand.py` rebuilds every file.
+The logo, the type and the page frame are shared by Sahil Labs and its eight labs. The source is `kit/` and `brand/family.py` in the [sahil-labs](https://github.com/sahiljangra12/sahil-labs) repository. The copies here are in `src/family/` and `public/branding/`. Do not edit the copies: change the source and run `python kit/apply.py`.
 
-The name has not had a legal trademark search.
+- **Logo:** one colour, white on dark or black on light.
+- **Type:** Mona Sans (SIL Open Font License).
+- **Colour:** black, white and one set of greys. Colour is kept for data and status.

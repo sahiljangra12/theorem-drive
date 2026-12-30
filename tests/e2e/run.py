@@ -49,7 +49,7 @@ with P() as p:
     pg.set_viewport_size(dict(width=1280, height=900)); go = lambda u: (pg.goto(B+u, wait_until="load"), ready(pg)); T = lambda s: pg.locator(s).first.inner_text()
     def nav():
         r = pg.goto(B+"/no-such-page/"); assert r.status == 404 and "does not exist" in T("h1"); errs[:] = [e for e in errs if "no-such-page" not in e[0]]
-        go("/"); pg.click("#menu"); assert pg.is_visible("#sheet"); pg.keyboard.press("Escape"); assert not pg.is_visible("#sheet"); pg.click("#theme"); pg.reload(); assert pg.evaluate("document.documentElement.dataset.theme") == "light"; pg.click("#theme")
+        go("/"); pg.click("#menu-btn"); assert pg.is_visible("#menu"); pg.keyboard.press("Escape"); assert not pg.is_visible("#menu"); pg.click("#theme"); pg.reload(); assert pg.evaluate("document.documentElement.dataset.theme") == "light"; pg.click("#theme")
     check("navigation, 404, menu, theme memory", nav)
     def hero():
         go("/")
